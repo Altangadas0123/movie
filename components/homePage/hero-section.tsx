@@ -1,0 +1,32 @@
+import { Star } from "lucide-react";
+
+export const HeroSection = () => {
+  return (
+    <div className="w-full h-104 px-6 py-12 bg-[black]">
+
+      <div className="flex items-center font-semibold text-xs leading-4 tracking-[1.2px] text-[#F5F5F4] mb-6">
+        <span className="w-8 h-0.5 bg-[white] mr-2"></span>
+        FEATURED SCREENING
+      </div>
+
+      <h1 className="font-black text-5xl tracking-[-2.4px] text-[white] mb-5">Resident Evil</h1>
+
+      <div className="flex gap-3 items-center mb-5">
+
+        <Star className="w-3.75 h-3.75 text-[white]"/>
+        <span className="w-4.75 h-4.5 font-semibold text-sm leading-4.5 text-[white]">7.5</span>
+        <span className="w-1 h-4.5 text-sm leading-4.5 text-[#52525C]">|</span>
+        <span className="text-sm leading-4.5 text-[#D4D4D8]">Horror · Sci-Fi · Adventure</span>
+
+      </div>
+
+      <p className="flex text-sm leading-4.5 text-[#D4D4D8]">Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.</p>
+      
+      <div>
+        <button>Get tickets</button>
+        <button>Browse lineup</button>
+      </div>
+
+    </div>
+  );
+};
