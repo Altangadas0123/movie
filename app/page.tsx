@@ -1,5 +1,5 @@
-import { Footer } from "@/components/header-footer/footer"
-import { Header } from "@/components/header-footer/header"
+import { Footer } from "@/components/header&footer/footer"
+import { Header } from "@/components/header&footer/header"
 import { HeroSection } from "@/components/homePage/hero-section"
 import { Movies } from "@/components/homePage/movies"
 

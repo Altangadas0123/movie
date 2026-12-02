@@ -20,11 +20,11 @@ export const HeroSection = () => {
 
       </div>
 
-      <p className="flex text-sm leading-4.5 text-[#D4D4D8]">Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.</p>
+      <p className="flex text-sm leading-7 text-[#D4D4D8] mb-8">Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.</p>
       
-      <div>
-        <button>Get tickets</button>
-        <button>Browse lineup</button>
+      <div className="flex w-85.5 h-12 gap-3">
+        <button className="flex items-center w-43.5 h-12 border border-[black] rounded-[10px] px-7.25 bg-[#82181A] text-[white]">Get tickets</button>
+        <button className="w-34 h-12 border border-#FFFFFF33] rounded-[10px] bg-[#FFFFFF0D] text-[white]">Browse lineup</button>
       </div>
 
     </div>
