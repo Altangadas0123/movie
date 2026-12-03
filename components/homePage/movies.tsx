@@ -1,18 +1,18 @@
-import React from 'react'
+
+import { MovieCard } from "./moviesComponents/movieCard"
+import { MovieSearch } from "./moviesComponents/movieSearch"
+import { MoviesFilter } from "./moviesComponents/moviesFilter"
 
 export const Movies = () => {
   return (
-    <div className='px-5 py-12'>
+    <div className='h-fit w-full flex flex-col justify-between px-5 py-11.5 gap-8 sm:px-8'>
+      <MovieSearch/>
 
-      <div className='h-31.75 w-full flex flex-col justify-between '>
-        <h2>Now showing</h2>
-        <p>20 movies</p>
-      </div>
+      <MoviesFilter/>
 
-      <div></div>
-
-      <div></div>
-
+      
+      <MovieCard/>
+      
     </div>
   )
 }

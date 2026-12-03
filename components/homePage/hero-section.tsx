@@ -1,15 +1,16 @@
+import { Button } from '../ui/button' 
 import { Star } from "lucide-react";
 
 export const HeroSection = () => {
   return (
-    <div className="w-full h-104 px-6 py-12 bg-[black]">
+    <div className="w-full h-fit px-6 pb-12 pt-14 bg-[black] border-[white] sm:rounded-[22px] sm:px-12 sm:pt-31 sm:pb-16">
 
       <div className="flex items-center font-semibold text-xs leading-4 tracking-[1.2px] text-[#F5F5F4] mb-6">
         <span className="w-8 h-0.5 bg-[white] mr-2"></span>
         FEATURED SCREENING
       </div>
 
-      <h1 className="font-black text-5xl tracking-[-2.4px] text-[white] mb-5">Resident Evil</h1>
+      <h1 className="font-black text-5xl tracking-[-2.4px] text-[white] mb-5 sm:text-7xl">Resident Evil</h1>
 
       <div className="flex gap-3 items-center mb-5">
 
@@ -23,8 +24,10 @@ export const HeroSection = () => {
       <p className="flex text-sm leading-7 text-[#D4D4D8] mb-8">Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.</p>
       
       <div className="flex w-85.5 h-12 gap-3">
-        <button className="flex items-center w-43.5 h-12 border border-[black] rounded-[10px] px-7.25 bg-[#82181A] text-[white]">Get tickets</button>
-        <button className="w-34 h-12 border border-#FFFFFF33] rounded-[10px] bg-[#FFFFFF0D] text-[white]">Browse lineup</button>
+        <Button variant="default" className="flex items-center w-43.5 h-12 border bg-[#82181A] text-[white]">Get tickets</Button>
+        {/* <button className="flex items-center w-43.5 h-12 border border-[black] rounded-[10px] px-7.25 bg-[#82181A] text-[white]">Get tickets</button> */}
+        <Button variant="default" className="w-34 h-12 border border-[#FFFFFF33] rounded-[10px] bg-[#FFFFFF0D] text-[white]">Browse lineup</Button>
+        {/* <button className="w-34 h-12 border border-[#FFFFFF33] rounded-[10px] bg-[#FFFFFF0D] text-[white]">Browse lineup</button> */}
       </div>
 
     </div>

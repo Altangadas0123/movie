@@ -1,0 +1,28 @@
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
+import { SearchIcon } from "lucide-react"
+
+export const MovieSearch = () => {
+  return (
+    <div className='w-full h-31.75 flex flex-col justify-between sm:flex-row'>
+        <div className='flex w-fit '>
+
+          <h2 className="h-9.75 flex items-center font-bold text-3xl leading-9.75 tracking-[-0.75px] text-[#0A0A0A] -translate-y-0.5 mr-[11.06px]">Now showing</h2>
+
+          <p className="flex  text-sm leading-4.5 tracking-[-0.75] text-[#737373]">20 movies</p>
+
+        </div>
+
+        <InputGroup className="h-11 rounded-full sm:w-72">
+          <InputGroupInput id="inline-start-input" placeholder="Find your next movie…" />
+          <InputGroupAddon align="inline-start">
+            <SearchIcon className="text-muted-foreground" />
+          </InputGroupAddon>
+        </InputGroup>
+          
+      </div>
+  )
+}

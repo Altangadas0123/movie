@@ -3,15 +3,21 @@ import { Header } from "@/components/header&footer/header"
 import { HeroSection } from "@/components/homePage/hero-section"
 import { Movies } from "@/components/homePage/movies"
 
+import { getNowPlayingMovies, requestMovieData } from "@/lib/tmdb"
 
-const homePage = () => {
+
+const homePage = async () => {
+  const movies = await getNowPlayingMovies();
+
+  console.log(movies);
+
   return (
     <div>
       <Header/>
 
       <div className='flex flex-col'>
 
-        <HeroSection/>
+        <div className='flex flex-col sm:px-8'><HeroSection /></div>
 
         <Movies/>
 
