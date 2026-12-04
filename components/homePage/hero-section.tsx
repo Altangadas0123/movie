@@ -1,16 +1,27 @@
 import { Button } from '../ui/button' 
 import { Star } from "lucide-react";
+import { getNowPlayingMovies } from '@/lib/tmdb';
 
-export const HeroSection = () => {
+
+
+
+export const HeroSection = ({hero}) => {
+
+  // const movie = await getFirstBackdropUrl();
+
+
   return (
-    <div className="w-full h-fit px-6 pb-12 pt-14 bg-[black] border-[white] sm:rounded-[22px] sm:px-12 sm:pt-31 sm:pb-16">
+    // <div style={{backgroundImage: `url(${movie})`}} className='relative overflow-hidden w-full h-fit z-[-2] bg-cover bg-center bg-no-repeat px-6 pb-12 pt-14 border-[white] sm:rounded-[22px] sm:px-12 sm:pt-31 sm:pb-16 lg:w-7xl'>
+      <div className='relative overflow-hidden w-full h-fit z-[-2] bg-cover bg-center bg-no-repeat px-6 pb-12 pt-14 border-[white] sm:rounded-[22px] sm:px-12 sm:pt-31 sm:pb-16 lg:w-7xl'>
+      <div className='w-full h-full z-[-1] absolute inset-0 bg-linear-to-b from-neutral-950/0 via-neutral-950/0 to-neutral-950/95 '></div>
+      <div className='w-full h-full z-[-1] absolute inset-0 bg-linear-to-b from-neutral-950 via-neutral-950/70 to-neutral-950/0 '></div>
 
       <div className="flex items-center font-semibold text-xs leading-4 tracking-[1.2px] text-[#F5F5F4] mb-6">
         <span className="w-8 h-0.5 bg-[white] mr-2"></span>
         FEATURED SCREENING
       </div>
 
-      <h1 className="font-black text-5xl tracking-[-2.4px] text-[white] mb-5 sm:text-7xl">Resident Evil</h1>
+      <h1 className="font-black text-5xl tracking-[-2.4px] text-[white] mb-5 sm:text-7xl ">title</h1>
 
       <div className="flex gap-3 items-center mb-5">
 
