@@ -5,10 +5,9 @@ import { Movies } from "@/components/homePage/movies";
 
 import { getNowPlayingMovies, requestMovieData } from "@/lib/tmdb";
 
-const homePage = async () => {
+const HomePage = async () => {
   const movies = await getNowPlayingMovies();
 
-  const firstTitle = movies[0].original_title;
   const hero = movies[0];
 
   return (
@@ -17,7 +16,7 @@ const homePage = async () => {
 
       <div className="flex flex-col">
         <div className="flex flex-col sm:px-8">
-          <HeroSection hero={hero}/>
+          {hero && <HeroSection hero={hero} />}
         </div>
 
         <Movies movies={movies} />
@@ -28,4 +27,4 @@ const homePage = async () => {
   );
 };
 
-export default homePage;
+export default HomePage;

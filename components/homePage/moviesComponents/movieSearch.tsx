@@ -1,28 +1,44 @@
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group"
-import { SearchIcon } from "lucide-react"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { SearchIcon } from "lucide-react";
 
-export const MovieSearch = () => {
+type MovieSearchProps = {
+  searchQuery: string;
+  setSearchQuery: (value: string) => void;
+  movieCount: number;
+};
+
+export const MovieSearch = ({ searchQuery, setSearchQuery, movieCount,
+}: MovieSearchProps) => {
   return (
-    <div className='w-full h-31.75 flex flex-col justify-between sm:flex-row sm:h-14.75'>
-        <div className='flex w-fit pb-5.5 items-center'>
+    <div className="w-full h-31.75 flex flex-col justify-between sm:flex-row sm:h-14.75">
 
-          <h2 className="h-9.75 flex items-center font-bold text-3xl leading-9.75 tracking-[-0.75px] text-[#0A0A0A] -translate-y-0.5 mr-[11.06px] sm:h-9 ">Now showing</h2>
+      <div className="flex w-fit pb-5.5 items-center">
 
-          <p className="flex  text-sm leading-4.5 tracking-[-0.75] text-[#737373]">20 movies</p>
+        <h2 className="h-9.75 flex items-center font-bold text-3xl leading-9.75 tracking-[-0.75px] text-[#0A0A0A] -translate-y-0.5 mr-[11.06px] sm:h-9">
+          Now showing
+        </h2>
 
-        </div>
+        <p className="flex text-sm leading-4.5 tracking-[-0.75px] text-[#737373]">
+          {movieCount} movies
+        </p>
 
-        <InputGroup className="h-11 rounded-full sm:w-72">
-          <InputGroupInput id="inline-start-input" placeholder="Find your next movie…" />
-          <InputGroupAddon align="inline-start">
-            <SearchIcon className="text-muted-foreground" />
-          </InputGroupAddon>
-        </InputGroup>
-          
       </div>
-  )
-}
+
+      <InputGroup className="h-11 rounded-full sm:w-72">
+
+        <InputGroupInput
+          id="inline-start-input"
+          placeholder="Find your next movie…"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+
+        <InputGroupAddon align="inline-start">
+          <SearchIcon className="text-muted-foreground" />
+        </InputGroupAddon>
+
+      </InputGroup>
+
+    </div>
+  );
+};
