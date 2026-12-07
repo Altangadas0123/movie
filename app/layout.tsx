@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Header } from "@/components/header&footer/header";
+import { Footer } from "@/components/header&footer/footer";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -23,8 +25,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geist.variable} ${geistMono.variable} h-full antialiased `}
     >
+      <div className="lg:max-w-360">
+        <Header />
+          <body className="min-h-full min-w-97.5 flex flex-col items-center dark:bg-[#0A0A0A]">{children}</body>
+        <Footer />
+      </div>
       
-      <body className="min-h-full min-w-97.5 flex flex-col items-center">{children}</body>
 
     </html>
   );

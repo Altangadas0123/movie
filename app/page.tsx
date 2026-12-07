@@ -11,19 +11,13 @@ const HomePage = async () => {
   const hero = movies[0];
 
   return (
-    <div className="lg:max-w-360">
-      <Header />
-
-      <div className="flex flex-col">
-        <div className="flex flex-col sm:px-8">
-          {hero && <HeroSection hero={hero} />}
-        </div>
-
-        <Movies movies={movies} />
+    <div className="flex flex-col">
+      <div className="flex flex-col sm:px-8">
+        {hero && <HeroSection hero={hero} />}
       </div>
-
-      <Footer />
+      <Movies movies={movies} />
     </div>
+
   );
 };
 

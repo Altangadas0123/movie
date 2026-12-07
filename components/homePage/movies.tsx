@@ -25,7 +25,7 @@ export const Movies = ({ movies }: MoviesProps) => {
   });
 
   return (
-    <div className="h-fit w-full flex flex-col justify-between px-5 pt-12 gap-8 sm:px-8">
+    <div className="h-fit w-full flex flex-col justify-between px-5 pt-12 gap-8 sm:px-8 ">
 
       <MovieSearch
         searchQuery={searchQuery}

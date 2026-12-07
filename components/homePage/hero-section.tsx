@@ -1,5 +1,5 @@
 import { Button } from '../ui/button';
-import { Star } from 'lucide-react';
+import { Star, Armchair, ArrowRight, CalendarDays } from 'lucide-react';
 import { GENRES } from '@/constants/genres';
 import { Movie } from '@/types/movie';
 
@@ -48,13 +48,16 @@ export const HeroSection = ({ hero, onGetTickets, onBrowseLineup,}: HeroSectionP
         <p className="text-sm leading-7 text-[#D4D4D8] max-w-2xl mb-8">{hero.overview}</p>
 
         <div className="flex flex-wrap items-center gap-3">
+
           <Button
             type="button"
             variant="default"
             onClick={onGetTickets}
             className="h-12 px-6 rounded-[10px] bg-[#82181A] hover:bg-[#991b1e] text-white cursor-pointer"
           >
+          <Armchair />
             Get tickets
+          <ArrowRight />
           </Button>
 
           <Button
@@ -63,6 +66,7 @@ export const HeroSection = ({ hero, onGetTickets, onBrowseLineup,}: HeroSectionP
             onClick={onBrowseLineup}
             className="h-12 px-5 rounded-[10px] border border-white/20 bg-white/5 hover:bg-white/15 text-white cursor-pointer"
           >
+            <CalendarDays />
             Browse lineup
           </Button>
         </div>
