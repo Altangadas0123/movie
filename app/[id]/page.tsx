@@ -4,7 +4,7 @@ import { DetailsMain } from '@/components/details/detailsMain'
 
 const detailsPage = () => {
   return (
-    <div className='border border-red-800'>
+    <div className=''>
       <DetailsHero/>
       <DetailsMain/>
     </div>

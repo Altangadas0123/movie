@@ -10,8 +10,8 @@ const geist = Geist({
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -23,15 +23,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} h-full antialiased `}
+      className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <div className="lg:max-w-360">
-        <Header />
-          <body className="min-h-full min-w-97.5 flex flex-col items-center dark:bg-[#0A0A0A]">{children}</body>
-        <Footer />
-      </div>
-      
-
+      <body className="min-h-full flex flex-col dark:bg-[#0A0A0A]">
+        <div className="flex flex-col flex-1 w-full lg:max-w-360 lg:mx-auto">
+          <Header />
+          <main className="flex-1 flex flex-col items-center">{children}</main>
+          <Footer />
+        </div>
+      </body>
     </html>
   );
 }

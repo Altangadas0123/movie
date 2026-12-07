@@ -18,11 +18,11 @@ export const Header = () => {
 
         <div className="w-fit h-fit flex gap-1 sm:gap-4">
           <p className=' items-center text-sm leading-4.5 text-[#171717] hidden sm:flex dark:text-[#E7E5E4]'>Now showing</p>
-          <Button variant="default" className='h-8 w-8 p-2 border-[black] text-[black] bg-[white]'><ScanLine /></Button>
+          <Button variant="default" className='h-8 w-8 p-2 bg-[] text-[black] dark:text-[white]'><ScanLine /></Button>
 
-          <Button variant="default" className='flex h-8 w-8 p-2 border-[black] text-[black] bg-[white] dark:hidden'><Moon /></Button>
+          <Button variant="default" className='flex h-8 w-8 p-2 text-[black] bg-[white] dark:text-[white] dark:hidden'><Moon /></Button>
         
-          <Button variant="default" className='h-8 w-8 p-2 border-[black] text-[black] bg-[white] hidden dark:flex'><Sun /></Button>
+          <Button variant="default" className='h-8 w-8 p-2 hidden bg-[] text-[white] dark:flex'><Sun /></Button>
           
         </div>
         

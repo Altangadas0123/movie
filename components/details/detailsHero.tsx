@@ -16,26 +16,31 @@ export const DetailsHero = () => {
 
         <h1 className='font-black text-4xl tracking-[-0.9px] text-[white]'>Resident Evil</h1>
 
-        <div className='flex mb-5 gap-3'>
-          <div className='w-3.5 h-3.5 flex justify-center items-center'>
-            <Star className='text-[#D4D4D8] w-3.5 h-3.5'/>
+        <div className='flex mb-5 gap-3 flex-col sm:flex-row'>
+          <div className='flex gap-3 items-center'>
+            <div className='w-3.5 h-3.5 flex justify-center items-center'>
+              <Star className='text-[#D4D4D8] w-3.5 h-3.5'/>
+            </div>
+          
+            <p className='text-[#D4D4D8]'>7.5</p>
+            <p className='w-1 h-4 text-xs text-[#52525C]'>|</p>
+            <div className='w-3.5 h-3.5 flex justify-center items-center'>
+             <Clock3 className='text-[#D4D4D8] w-3.5 h-3.5'/>
+            </div>
+          
+            <p className='text-[#D4D4D8]'>94 min</p>
+
+            <div></div>
           </div>
           
-          <p className='text-[#D4D4D8]'>7.5</p>
-          <div></div>
-          <div className='w-3.5 h-3.5 flex justify-center items-center'>
-            <Clock3 className='text-[#D4D4D8] w-3.5 h-3.5'/>
-          </div>
-          
-          <p className='text-[#D4D4D8]'>94 min</p>
           <p className='text-[#D4D4D8]'>Horror · Science Fiction · Adventure</p>
         </div>
 
         <p className='text-[#D4D4D8] mb-5'>Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.</p>
 
-        <p className='text-[#D4D4D8] mb-5'>Starring Austin Abrams · Paul Walter Hauser · Kali Reis · Zach Cherry · Johnno Wilson</p>
+        <p className='text-[#D4D4D8] mb-5'><span className='text-[white] font-semibold'>Starring</span> Austin Abrams · Paul Walter Hauser · Kali Reis · Zach Cherry · Johnno Wilson</p>
 
-        <Button variant="default" className=''><CalendarDays className='text-[#D4D4D8]'/></Button>
+        <Button variant="default" className='rounded-[10px] border border-[#FFFFFF33] bg-[#FFFFFF0D]'><CalendarDays className='text-[#D4D4D8]'/>Watch trailer</Button>
 
       </div>
     </div>

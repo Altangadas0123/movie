@@ -5,7 +5,7 @@ export type TMDBMovie = {
   poster_path: string | null;
   overview: string;
   vote_average: number;
-  genre_ids: [],
+  genre_ids: number[];
 };
 
 export type Movie = TMDBMovie & {

@@ -1,9 +1,7 @@
-import { Footer } from "@/components/header&footer/footer";
-import { Header } from "@/components/header&footer/header";
 import { HeroSection } from "@/components/homePage/hero-section";
 import { Movies } from "@/components/homePage/movies";
 
-import { getNowPlayingMovies, requestMovieData } from "@/lib/tmdb";
+import { getNowPlayingMovies } from "@/lib/tmdb";
 
 const HomePage = async () => {
   const movies = await getNowPlayingMovies();

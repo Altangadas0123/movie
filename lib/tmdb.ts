@@ -1,4 +1,5 @@
 import { hallIds, SHOWTIMES } from "@/constants/hall";
+import type { Movie } from "@/types/movie";
 import { cache } from "react";
 
 
