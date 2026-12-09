@@ -32,3 +32,17 @@ export const getNowPlayingMovies = cache(async() => {
 
   return movies.results.map((movie, index) => ({ ...movie, ...getSlot(index) }));
 }); 
+
+export const getMovieDetails = cache(async (id: string) => {
+  const movie = await requestMovieData<Movie>(id);
+  if (!movie) return undefined;
+
+  const nowPlaying = await getNowPlayingMovies();
+  const matched = nowPlaying.find((item) => String(item.id) === id);
+
+  return {
+    ...movie,
+    hall: matched?.hall,
+    time: matched?.time,
+  };
+});
