@@ -17,10 +17,10 @@ const DetailsPage = async ({ params }: DetailsPageProps) => {
     return <div>Киноны мэдээлэл олдсонгүй.</div>;
   }
 
-
+  
   
   return (
-    <div className="">
+    <div>
       <DetailsHero movie={movie}/>
       <DetailsMain movie={movie}/>
     </div>

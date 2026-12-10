@@ -1,22 +1,53 @@
 import { ArrowLeft, CalendarDays, Star, Clock3 } from "lucide-react";
 import { Button } from "../../../../components/ui/button";
+import { GENRES } from '@/constants/genres';
+import Link from "next/link";
 
-export const DetailsHero = ({movie}) => {
+
+
+
+type GenreItem = {
+  id: number;
+  name: string;
+};
+
+
+export const DetailsHero = ({movie}: any) => {
+
+  const genreNames: string[] = Array.isArray(movie?.genres)
+  ? movie.genres.map((g: GenreItem) => g.name).filter(Boolean)
+  : Array.isArray(movie?.genre_ids)
+    ? movie.genre_ids.map((id: number) => GENRES[id]).filter(Boolean)
+    : [];
+
+  const genres = genreNames.join(" · ");
+  
+  // console.log(movie);
+
+
   return (
     <div className="w-full py-10 px-5 flex flex-col gap-8 bg-[#171717] sm:px-6">
-      <div className="flex ">
+      
+
+      {/* <Button variant="default" className="flex "></Button> */}
+      <Link href='/'>
+      <Button variant="default" className="flex w-fit ">
         <ArrowLeft className="w-3.75 h-3.75 flex items-center justify-center text-[#9F9FA9]" />
+        
+        
         <p className="text-xs text-[#9F9FA9]">Back to movies</p>
-      </div>
+      </Button>
+      </Link>
 
       <div className="flex h-fit items-end gap-10">
-        <div className="hidden w-44 h-66 bg-[red] sm:flex "></div>
+        
+        <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} className="hidden w-44 h-66 rounded-[14px] sm:flex "/>
 
         <div className="w-full h-fit ">
           <div className="w-full h-fit pt-[15.5px] pb-3 ">
-            <div className="w-[58.92px] h-5 rounded-full flex items-center justify-center gap-[2.83px] text-[10px] text-[white] border border-[#FFFFFF33] bg-[#070708] mb-[16.5px]">HALL A</div>
+            <div className="w-[58.92px] h-5 rounded-full flex items-center justify-center gap-[2.83px] text-[10px] text-[white] border border-[#FFFFFF33] bg-[#070708] mb-[16.5px]">HALL {movie.hall}</div>
 
-            <h1 className="font-black text-4xl tracking-[-0.9px] text-[white] sm:text-[60px]">Resident Evil</h1>
+            <h1 className="font-black text-4xl tracking-[-0.9px] text-[white] sm:text-[60px]">{movie.title}</h1>
 
             <div className="flex mb-5 gap-3 flex-col sm:flex-row">
               <div className="flex gap-3 items-center">
@@ -24,24 +55,24 @@ export const DetailsHero = ({movie}) => {
                   <Star className="text-[#D4D4D8] w-3.5 h-3.5" />
                 </div>
 
-                <p className="text-xs text-[#D4D4D8]">7.5</p>
+                <p className="text-xs text-[#D4D4D8]">{movie.vote_average?.toFixed(1)}</p>
                 <p className=" w-1 h-4 text-xs text-[#52525C]">|</p>
                 <div className=" text-xs w-3.5 h-3.5 flex justify-center items-center">
                   <Clock3 className="text-[#D4D4D8] w-3.5 h-3.5" />
                 </div>
 
-                <p className="text-xs text-[#D4D4D8]">94 min</p>
+                <p className="text-xs text-[#D4D4D8]">{movie.runtime} min</p>
 
                 <div></div>
               </div>
 
-              <p className="text-xs text-[#D4D4D8]">Horror · Science Fiction · Adventure</p>
+              <p className="text-xs text-[#D4D4D8]">{genres || "Төрөл тодорхойгүй"}</p>
             </div>
 
-            <p className="text-sm text-[#D4D4D8] mb-5">Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.</p>
+            <p className="text-sm text-[#D4D4D8] mb-5">{movie.overview}</p>
 
             <p className="text-sm text-[#D4D4D8] mb-5">
-              <span className="text-[white] font-semibold">Starring</span> Austin Abrams · Paul Walter Hauser · Kali Reis · Zach Cherry · Johnno Wilson
+              <span className="text-[white] font-semibold">Starring</span> name · name · name · name · name
             </p>
 
             <Button variant="default" className="rounded-[10px] border border-[#FFFFFF33] bg-[#FFFFFF0D]">
@@ -54,3 +85,8 @@ export const DetailsHero = ({movie}) => {
     </div>
   );
 };
+
+
+{/* <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title}
+  className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+/> */}

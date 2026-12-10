@@ -2,12 +2,15 @@ import { Button } from '../ui/button';
 import { Star, Armchair, ArrowRight, CalendarDays } from 'lucide-react';
 import { GENRES } from '@/constants/genres';
 import { Movie } from '@/types/movie';
+import Link from 'next/link';
 
 type HeroSectionProps = {
   hero: Movie;
   onGetTickets?: () => void;
   onBrowseLineup?: () => void;
 };
+
+
 
 export const HeroSection = ({ hero, onGetTickets, onBrowseLineup,}: HeroSectionProps) => {
   const genres = hero.genre_ids
@@ -49,6 +52,7 @@ export const HeroSection = ({ hero, onGetTickets, onBrowseLineup,}: HeroSectionP
 
         <div className="flex flex-wrap items-center gap-3">
 
+        <Link key={hero.id} href={`/${hero.id}`}>
           <Button
             type="button"
             variant="default"
@@ -59,6 +63,7 @@ export const HeroSection = ({ hero, onGetTickets, onBrowseLineup,}: HeroSectionP
             Get tickets
           <ArrowRight />
           </Button>
+        </Link>
 
           <Button
             type="button"

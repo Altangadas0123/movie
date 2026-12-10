@@ -3,7 +3,27 @@ import { Hall } from "./components/Hall";
 import { SeatState } from "./components/seatState";
 import { ArrowRight } from "lucide-react";
 
-export const DetailsMain = ({movie}) => {
+import { addDays } from 'date-fns';
+import { DateSelector } from "./components/DateSelector";
+
+
+
+
+
+
+
+export const DetailsMain = ({movie}: any) => {
+
+
+  const today = new Date();
+  const nextWeek = addDays(today, 1); 
+
+  console.log(nextWeek); 
+  // console.log(movie);/
+
+
+
+
   return (
     <div className="w-full h-246.5 py-12 px-5">
       <div className="flex flex-col w-full h-full">
@@ -18,13 +38,14 @@ export const DetailsMain = ({movie}) => {
 
         <div className="flex flex-col gap-7 mb-12">
           <div className="flex">
-            <Button className="w-24 h-16 flex flex-col items-center justify-center gap-1.5 rounded-[14px] border border-[#525252] bg-[#FFFFFF0B]">
+            {/* <Button className="w-24 h-16 flex flex-col items-center justify-center gap-1.5 rounded-[14px] border border-[#525252] bg-[#FFFFFF0B]">
               <span className="font-medium text-[10px] text-[#FAFAFA]">TODAY</span>
-              <span className="font-medium text-sm text-[#FAFAFA]">Nov 12</span>
-            </Button>
+              <span className="font-medium text-sm text-[#FAFAFA]">Dec 10</span>
+            </Button> */}
+            <DateSelector />
           </div>
 
-          <Button className="w-18.25 h-12 radius-[10px] border border-[#E5E5E5] bg-[#E5E5E51A]">10:00</Button>
+          <Button className="w-18.25 h-12 radius-[10px] border border-[#E5E5E5] bg-[#E5E5E51A]">{movie.time}</Button>
         </div>
 
         <div className="flex flex-col gap-6">
@@ -39,7 +60,7 @@ export const DetailsMain = ({movie}) => {
 
           <div className="flex flex-col items-center">
             <div className="w-full h-147.5 bg-[green] flex items-center justify-center">
-              <Hall />
+              <Hall movie={movie}/>
             </div>
 
             <div className="flex justify-center gap-5">
