@@ -12,13 +12,16 @@ import { DateSelector } from "./components/DateSelector";
 
 
 
-export const DetailsMain = ({movie}: any) => {
+export const DetailsMain = ({movie, hall, hallId}: any) => {
+
+  // console.log(hall, hallId);
+
 
 
   const today = new Date();
   const nextWeek = addDays(today, 1); 
 
-  console.log(nextWeek); 
+  // console.log(nextWeek); 
   // console.log(movie);/
 
 
@@ -38,10 +41,7 @@ export const DetailsMain = ({movie}: any) => {
 
         <div className="flex flex-col gap-7 mb-12">
           <div className="flex">
-            {/* <Button className="w-24 h-16 flex flex-col items-center justify-center gap-1.5 rounded-[14px] border border-[#525252] bg-[#FFFFFF0B]">
-              <span className="font-medium text-[10px] text-[#FAFAFA]">TODAY</span>
-              <span className="font-medium text-sm text-[#FAFAFA]">Dec 10</span>
-            </Button> */}
+
             <DateSelector />
           </div>
 
@@ -55,12 +55,12 @@ export const DetailsMain = ({movie}: any) => {
               <h2 className="flex items-center font-semibold text-xl text-[#FAFAFA]">Find your favorite seat</h2>
             </div>
 
-            <span className="flex items-center text-xs text-[#A1A1A1]">Hall A</span>
+            <span className="flex items-center text-xs text-[#A1A1A1]">Hall {hallId}</span>
           </div>
 
           <div className="flex flex-col items-center">
-            <div className="w-full h-147.5 bg-[green] flex items-center justify-center">
-              <Hall movie={movie}/>
+            <div className="w-full h-147.5 flex items-center justify-center">
+              <Hall movie={movie} hall={hall} hallId={hallId} />
             </div>
 
             <div className="flex justify-center gap-5">
