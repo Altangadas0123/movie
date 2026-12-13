@@ -6,26 +6,16 @@ import { ArrowRight } from "lucide-react";
 import { addDays } from 'date-fns';
 import { DateSelector } from "./components/DateSelector";
 
-
-
-
-
-
-
 export const DetailsMain = ({movie, hall, hallId}: any) => {
-
   // console.log(hall, hallId);
-
-
 
   const today = new Date();
   const nextWeek = addDays(today, 1); 
 
+  
+
   // console.log(nextWeek); 
   // console.log(movie);/
-
-
-
 
   return (
     <div className="w-full h-246.5 py-12 px-5">
