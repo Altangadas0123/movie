@@ -1,21 +1,36 @@
+"use client"
+import { useState } from "react";
 import { Button } from "../../../../components/ui/button";
 import { Hall } from "./components/Hall";
-import { SeatState } from "./components/seatState";
+import { ChooseYourShowtime } from "./components/ChooseYourShowtime";
 import { ArrowRight } from "lucide-react";
-
 import { addDays } from 'date-fns';
 import { DateSelector } from "./components/DateSelector";
+import { Legend } from "./components/Legend";
 
 export const DetailsMain = ({movie, hall, hallId}: any) => {
-  // console.log(hall, hallId);
 
   const today = new Date();
   const nextWeek = addDays(today, 1); 
+  const [activeSeat, setActiveSeat] = useState<string[]>([]);
+  const toggleSeat = (seatId: string) => {
+    setActiveSeat((prev) =>
+      prev.includes(seatId)
+        ? prev.filter((id) => id !== seatId)
+        : [...prev, seatId]
+    );
+  };
+  const VIP_PRICE = 40000;
+  const STANDARD_PRICE = 20000;
+  const isVipSeat = (seatId: string) => {
+    const rowLabel = seatId.charAt(0);
+    return Boolean(hall?.vipRows?.includes(rowLabel));
+  };
 
-  
-
-  // console.log(nextWeek); 
-  // console.log(movie);/
+  const vipSeats = activeSeat.filter((seatId) => isVipSeat(seatId));
+  const standardSeats = activeSeat.filter((seatId) => !isVipSeat(seatId));
+  const totalPrice =
+    vipSeats.length * VIP_PRICE + standardSeats.length * STANDARD_PRICE;
 
   return (
     <div className="w-full h-246.5 py-12 px-5">
@@ -25,17 +40,13 @@ export const DetailsMain = ({movie, hall, hallId}: any) => {
             <div className="w-8 h-8 rounded-full flex justify-center items-center bg-[#E5E5E51A] font-semibold text-sm text-[#E7E5E4]">01</div>
             <p className="w-fit flex font-semibold text-xl text-[#FAFAFA]">Pick your moment</p>
           </div>
-
           <p className="flex items-center text-xs text-[#A1A1A1]">Asia/Ulaanbaatar</p>
         </div>
 
         <div className="flex flex-col gap-7 mb-12">
           <div className="flex">
-
-            <DateSelector />
+            <DateSelector movie={movie}/>
           </div>
-
-          <Button className="w-18.25 h-12 radius-[10px] border border-[#E5E5E5] bg-[#E5E5E51A]">{movie.time}</Button>
         </div>
 
         <div className="flex flex-col gap-6">
@@ -49,22 +60,21 @@ export const DetailsMain = ({movie, hall, hallId}: any) => {
           </div>
 
           <div className="flex flex-col items-center">
-            <div className="w-full h-147.5 flex items-center justify-center">
-              <Hall movie={movie} hall={hall} hallId={hallId} />
+            <div className="w-full h-[507.5px] hidden items-center justify-center">
+              <Hall movie={movie} hall={hall} hallId={hallId} toggleSeat={toggleSeat} activeSeat={activeSeat} />
             </div>
 
-            <div className="flex justify-center gap-5">
-              <SeatState />
+            <div className="w-full h-fit flex items-center justify-center">
+              <ChooseYourShowtime  />
             </div>
-
-            <div className="w-fit h-fit justify-center items-center text-[10px] leading-3.25 text-[#A1A1A1]">96 seats · Standard ₮ 20,000 · Select up to 8 · Use arrow keys to move between seats</div>
+            <Legend />
           </div>
         </div>
       </div>
       <div className="fixed right-0 bottom-0 flex items-center justify-between w-full h-18.25 border-t px-5 border-[#525252] bg-[#0A0A0AF2]">
         <div className="flex flex-col justify-between">
-          <p className="font-bold text-base text-[#FAFAFA]">₮ 40,000</p>
-          <p className="text-xs text-[#A1A1A1]">2 seats selected</p>
+          <p className="font-bold text-base text-[#FAFAFA]">₮ {totalPrice}</p>
+          <p className="text-xs text-[#A1A1A1]">{vipSeats.length + standardSeats.length} seats selected</p>
         </div>
 
         <Button className="w-[130.61px] h-8 rounded-[10px] border border-[#71717B] bg-[#E5E5E5] items-center justify-center font-medium text-sm text-[#171717]">
