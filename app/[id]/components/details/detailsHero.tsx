@@ -2,15 +2,12 @@ import { ArrowLeft, CalendarDays, Star, Clock3 } from "lucide-react";
 import { Button } from "../../../../components/ui/button";
 import { GENRES } from '@/constants/genres';
 import Link from "next/link";
-
-
-
+import { Trailer } from "./components/Trailer";
 
 type GenreItem = {
   id: number;
   name: string;
 };
-
 
 export const DetailsHero = ({movie}: any) => {
 
@@ -21,25 +18,26 @@ export const DetailsHero = ({movie}: any) => {
     : [];
 
   const genres = genreNames.join(" · ");
-  
-  // console.log(movie);
-
 
   return (
-    <div className="w-full py-10 px-5 flex flex-col gap-8 bg-[#171717] sm:px-6">
-      
+    <div 
+      style={{
+        backgroundImage: movie.backdrop_path
+          ? `url(https://image.tmdb.org/t/p/original${movie.backdrop_path})`
+          : undefined,
+      }}
+      className="w-full py-10 px-5 flex flex-col gap-8 bg-cover bg-center bg-no-repeat sm:px-6 relative">
+      <div className="pointer-events-none absolute inset-0 z-0 bg-linear-to-b from-zinc-950/80 via-zinc-950/40 to-zinc-950/95" />
 
-      {/* <Button variant="default" className="flex "></Button> */}
-      <Link href='/'>
+      <Link className="z-10" href='/'>
       <Button variant="default" className="flex w-fit ">
         <ArrowLeft className="w-3.75 h-3.75 flex items-center justify-center text-[#9F9FA9]" />
-        
-        
+         
         <p className="text-xs text-[#9F9FA9]">Back to movies</p>
       </Button>
       </Link>
 
-      <div className="flex h-fit items-end gap-10">
+      <div className="flex h-fit items-end gap-10 z-10">
         
         <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} className="hidden w-44 h-66 rounded-[14px] sm:flex "/>
 
@@ -75,18 +73,18 @@ export const DetailsHero = ({movie}: any) => {
               <span className="text-[white] font-semibold">Starring</span> name · name · name · name · name
             </p>
 
-            <Button variant="default" className="rounded-[10px] border border-[#FFFFFF33] bg-[#FFFFFF0D]">
+            <Button 
+              variant="default" 
+              // onClick={"f"}
+              className="rounded-[10px] border border-[#FFFFFF33] bg-[#FFFFFF0D]">
               <CalendarDays className="text-sm text-[#D4D4D8]" />
               Watch trailer
             </Button>
+
+            <Trailer/>
           </div>
         </div>
       </div>
     </div>
   );
 };
-
-
-{/* <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title}
-  className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-/> */}

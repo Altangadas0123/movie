@@ -11,7 +11,7 @@ const HomePage = async () => {
   return (
     <div className="flex flex-col">
       <div className="flex flex-col sm:px-8">
-        {hero && <HeroSection hero={hero} />}
+        {<HeroSection hero={hero} />}
       </div>
       <Movies movies={movies} />
     </div>
