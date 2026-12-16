@@ -28,7 +28,7 @@ const DetailsPage = async ({ params }: DetailsPageProps) => {
   
   
   return (
-    <div>
+    <div className="relative">
       <DetailsHero movie={movie}/>
       <DetailsMain movie={movie} hall={hallConfig} hallId={hallId}/>
     </div>

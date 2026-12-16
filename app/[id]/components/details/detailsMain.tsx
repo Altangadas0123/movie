@@ -3,15 +3,21 @@ import { useState } from "react";
 import { Button } from "../../../../components/ui/button";
 import { Hall } from "./components/Hall";
 import { ChooseYourShowtime } from "./components/ChooseYourShowtime";
-import { Armchair, ArrowRight, X } from "lucide-react";
+import { Armchair, ArrowRight, ShieldCheck, X } from "lucide-react";
 import { addDays } from 'date-fns';
 import { DateSelector } from "./components/DateSelector";
 import { Legend } from "./components/Legend";
+import { Input } from "@/components/ui/input"
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
+import { Form } from "./components/Form";
 
+// ene hesgiig daraa components bolgoj huvaana!!
 
 export const DetailsMain = ({movie, hall, hallId}: any) => {
 
+  const [reviewClk, setReviewClk] = useState(false);
   const [isTimeSelected, setIsTimeSelected] = useState(false);
+  const [booking, setBooking] = useState(false);
 
   const today = new Date();
   const nextWeek = addDays(today, 1); 
@@ -34,9 +40,11 @@ export const DetailsMain = ({movie, hall, hallId}: any) => {
   const standardSeats = activeSeat.filter((seatId) => !isVipSeat(seatId));
   const totalPrice = vipSeats.length * VIP_PRICE + standardSeats.length * STANDARD_PRICE;
 
-  // const date = new Date(2026, 11, 17);
-  // const shortDay = format(date, "EEE"); 
-  // const [selectedWD setSelectedWD] = useState("")
+  const bookForm = () => {
+    setReviewClk(false); 
+    setBooking(true);
+  }
+
   return (
     <div className="w-full h-246.5 py-12 px-5">
       <div className="flex flex-col w-full h-full">
@@ -87,51 +95,65 @@ export const DetailsMain = ({movie, hall, hallId}: any) => {
       </div>
 
 
-
-      <div className="hidden fixed right-0 bottom-0  items-center justify-between w-full h-18.25 border-t px-5 border-[#525252] bg-[#0A0A0AF2]">
+      {/* tusd ni component bolgoh */}
+      <div className={` ${reviewClk ? "hidden" : "flex"} fixed right-0 bottom-0  items-center justify-between w-full h-18.25 border-t px-5 border-[#525252] bg-[#0A0A0AF2]`}>
         <div className="flex flex-col justify-between">
           <p className="font-bold text-base text-[#FAFAFA]">₮ {totalPrice}</p>
           <p className="text-xs text-[#A1A1A1]">{vipSeats.length + standardSeats.length} seats selected</p>
         </div>
 
         <Button 
-          // onClick={dfgi}
+          onClick={() => setReviewClk(!reviewClk)}
           className="w-[130.61px] h-8 rounded-[10px] border border-[#71717B] bg-[#E5E5E5] items-center justify-center font-medium text-sm text-[#171717] hover:bg-[#e7e7e758] ">
           Review seats
           <ArrowRight className="w-4 h-4 items-center text-[#171717] " />
         </Button>
       </div>
-      <div className="fixed right-0 bottom-0 flex flex-col w-full h-101.5 border-t rounded-t-[18px] px-5 border-[#525252] bg-[#0A0A0A]">
+
+
+      {/* tusd ni component bolgoh */}
+      <div className={` ${reviewClk ? "flex" : "hidden"} fixed right-0 bottom-0 flex-col gap-4 w-full h-101.5 border-t rounded-t-[18px] px-5 border-[#525252] bg-[#0A0A0A]`}>
         <div className="w-full h-14 flex justify-between items-center p-4 mb-4">
           <div className="font-medium text-[#FAFAFA]">Your movie night</div>
-          <X size={16} className="text-[#FAFAFA]"/>
+          <Button 
+            onClick={() => setReviewClk(!reviewClk)}
+            className="w-7 h-7 bg-[]">
+              <X size={16} className="text-[#FAFAFA]"/>
+          </Button>
         </div>
 
-        <div className="w-full h-[333.28px] p-6 flex gap-5">
-
+        <div className="flex flex-col gap-5">
           <div className="h-5 flex gap-2 items-center text-[white]">
             <Armchair className="text-[#FB2C36]"/>
             <p>Your selection</p>
           </div>
 
-          <div className="">
-            <p className="text-[#A1A1A1]"></p>
-            <p className="text-[#A1A1A1]"></p>
-            <p className="text-[#A1A1A1]"></p>
-            <p className="text-[#A1A1A1]"></p>
-            <p className="text-[#A1A1A1]"></p>
+          <div className="flex w-full h-fit ">
+            <p className="w-fit text-sm text-[#A1A1A1]">{`Fri,Nov 13,2026 · 10:00 · Hall A`}</p>
           </div>
 
-          <div className="text-[white]"></div>
+          <div className="w-full ">
+            <div className="flex justify-center items-center p-3 w-fit h-8.5 rounded-[10px] border border-[#9F0712] text-xs text-[#E7E5E4]">D5 · ₮ 20,000</div>
+          </div>
 
-          <div className="text-[white]"></div>
+          <div className="h-12.25 flex w-full items-baseline-last justify-between border-t border-[#525252]">
+            <p className="text-sm text-[#A1A1A1]">{vipSeats.length + standardSeats.length} seats</p>
+            <h2 className="font-bold text-2xl text-[#FAFAFA]">₮ {totalPrice}</h2>
+          </div>
 
-          <div className="text-[white]"></div>
+          <Button 
+            onClick={() => bookForm()}
+            className="w-full h-12 rounded-[10px] border border-[#71717B] flex justify-center items-center font-medium text-sm bg-[#E5E5E5] text-[#171717] gap-1 hover:bg-[#dededeb4]">
+              Continue 
+              <ArrowRight className="w-4 h-4 flex items-center" />
+          </Button>
 
-          <div className="text-[white]"></div>
-
+          <div className="w-full h-4.25 text-[10px] text-[#A1A1A1] flex justify-center items-center">Seats are reserved when you confirm your booking.</div>
         </div>
       </div>
+
+
+      <Form vipSeats={vipSeats} standardSeats={standardSeats} totalPrice={totalPrice} booking={booking} />
 
     </div>
   );
