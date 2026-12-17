@@ -1,3 +1,11 @@
+export type HallConfig = {
+  rows: number;
+  columns: number;
+  aislesAfter: number[];
+  removed: string[];
+  vipRows: string[];
+};
+
 export const HALLS = {
   A: {
     rows: 8,
@@ -34,7 +42,7 @@ export const HALLS = {
     removed: [],
     vipRows: ["F", "G"],
   },
-} satisfies Record<string, Hall>;
+} satisfies Record<string, HallConfig>;
 
 type HallId = keyof typeof HALLS;
 

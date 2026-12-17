@@ -21,7 +21,6 @@ const DetailsPage = async ({ params }: DetailsPageProps) => {
 
   const hallId: HallId = isHallId(movie.hall) ? movie.hall : "A";
   const hallConfig = HALLS[hallId];
-  // console.log(hallConfig);
 
   return (
     <div className="relative">

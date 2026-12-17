@@ -1,0 +1,1 @@
+export const STAFF_PIN = process.env.NEXT_PUBLIC_STAFF_PIN ?? "1234";
