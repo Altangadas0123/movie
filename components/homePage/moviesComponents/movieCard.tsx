@@ -17,7 +17,7 @@ export const MovieCard = ({ movies }: MovieCardProps) => {
           .join(" · ");
 
         return (
-          <Link key={movie.id} href={`/${movie.id}`}>
+          <Link key={movie.id} href={`/movies/${movie.id}`}>
             <div
               key={movie.id}
               className="group min-h-88 min-w-41.25 max-h-[445.3px] max-w-[227.19px] flex flex-col rounded-[14px] border border-[#D6D3D1] mb-5 dark:bg-[#171717] dark:border-[#525252] hover:border-black dark:hover:border-amber-50"

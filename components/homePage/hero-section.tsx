@@ -52,7 +52,7 @@ export const HeroSection = ({ hero, onGetTickets, onBrowseLineup,}: HeroSectionP
 
         <div className="flex flex-wrap items-center gap-3">
 
-        <Link key={hero.id} href={`/${hero.id}`}>
+        <Link key={hero.id} href={`/movies/${hero.id}`}>
           <Button
             type="button"
             variant="default"

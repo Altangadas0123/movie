@@ -1,16 +1,15 @@
-import { DetailsHero } from "@/app/[id]/components/details/detailsHero";
-import { DetailsMain } from "@/app/[id]/components/details/detailsMain";
+import { DetailsHero } from "@/app/movies/[id]/components/details/detailsHero";
+import { DetailsMain } from "@/app/movies/[id]/components/details/detailsMain";
 import { HALLS, hallIds } from "@/constants/hall";
 import { getMovieDetails } from "@/lib/tmdb";
 
 type DetailsPageProps = {
-  params: Promise<{ id: string }>; 
+  params: Promise<{ id: string }>;
 };
 
 type HallId = (typeof hallIds)[number];
 
-const isHallId = (value: unknown): value is HallId =>
-  typeof value === "string" && hallIds.includes(value as HallId);
+const isHallId = (value: unknown): value is HallId => typeof value === "string" && hallIds.includes(value as HallId);
 
 const DetailsPage = async ({ params }: DetailsPageProps) => {
   const { id } = await params;
@@ -20,17 +19,14 @@ const DetailsPage = async ({ params }: DetailsPageProps) => {
     return <div>Киноны мэдээлэл олдсонгүй.</div>;
   }
 
-
   const hallId: HallId = isHallId(movie.hall) ? movie.hall : "A";
   const hallConfig = HALLS[hallId];
   // console.log(hallConfig);
 
-  
-  
   return (
     <div className="relative">
-      <DetailsHero movie={movie}/>
-      <DetailsMain movie={movie} hall={hallConfig} hallId={hallId}/>
+      <DetailsHero movie={movie} />
+      <DetailsMain movie={movie} hall={hallConfig} hallId={hallId} />
     </div>
   );
 };

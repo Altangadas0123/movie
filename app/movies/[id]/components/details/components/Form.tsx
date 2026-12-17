@@ -4,14 +4,16 @@ import { Input } from '@/components/ui/input'
 import { ShieldCheck, X } from 'lucide-react'
 import React from 'react'
 
-export const Form = ({vipSeats, standardSeats, totalPrice, booking}) => {
+export const Form = ({vipSeats, standardSeats, totalPrice, booking, setBooking}) => {
   return (
     <div className={`${booking ? "flex" : "hidden"} absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-lg h-fit rounded-[14px]  flex-col gap-4 p-4 bg-[#171717]`}>
 
         <div className="flex flex-col gap-2">
           <div className='flex justify-between'>
             <h2 className="font-medium text-2xl text-[#FAFAFA]">You’re almost there.</h2>
-            <Button className={`w-7 h-7`}>
+            <Button 
+              onClick={() => setBooking(false)}
+              className={`w-7 h-7`}>
               <X />
             </Button>
           </div>
