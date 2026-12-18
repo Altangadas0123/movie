@@ -45,3 +45,26 @@ export const getMovieDetails = cache(async (id: string) => {
     time: matched?.time,
   };
 });
+
+
+export const requestAuthorData = async <T> (path: string): Promise<T | undefined> => {
+
+  try {
+    const apiKey = process.env.TMDB_API_KEY;
+
+    const response = await fetch(`https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}&append_to_response=videos,credits`, { next:{revalidate: 3600 } });
+    const result = await response.json();
+    
+    return result;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+
+
+// https://api.themoviedb.org/3/movie/11?api_key=api_key&append_to_response=videos,credits
+
+// https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}
+// https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}&append_to_response=videos,credits
+

@@ -22,7 +22,7 @@ export const MovieCard = ({ movies }: MovieCardProps) => {
               key={movie.id}
               className="group min-h-88 min-w-41.25 max-h-[445.3px] max-w-[227.19px] flex flex-col rounded-[14px] border border-[#D6D3D1] mb-5 dark:bg-[#171717] dark:border-[#525252] hover:border-black dark:hover:border-amber-50"
             >
-              <div className="w-full min-h-[247.5px] rounded-[14px] overflow-hidden bg-gray-300 mb-4 sm:h-[331.98px]">
+              <div className="relative w-full min-h-[247.5px] rounded-[14px] overflow-hidden bg-gray-300 mb-4 sm:h-[331.98px]">
                 {movie.poster_path && (
                   <img
                     src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
@@ -30,6 +30,7 @@ export const MovieCard = ({ movies }: MovieCardProps) => {
                     className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                   />
                 )}
+                <p className="absolute top-[15.5px] left-3 rounded-[10px] border border-[#FFFFFF33] px-2.25 py-0.8 bg-[#00000099] font-semibold text-[10px] text-[#FFFFFF]">HALL {movie.hall}</p>
               </div>
 
               <div className="w-full px-3">

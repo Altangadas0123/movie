@@ -9,7 +9,7 @@ type GenreItem = {
   name: string;
 };
 
-export const DetailsHero = ({ movie }: any) => {
+export const DetailsHero = ({ movie, details }: any) => {
   const genreNames: string[] = Array.isArray(movie?.genres)
     ? movie.genres.map((g: GenreItem) => g.name).filter(Boolean)
     : Array.isArray(movie?.genre_ids)
@@ -17,6 +17,11 @@ export const DetailsHero = ({ movie }: any) => {
       : [];
 
   const genres = genreNames.join(" · ");
+
+  const credits = details.credits.cast;
+  const firstFive = credits.slice(0, 5);
+  const test = firstFive.map(a => a.name)
+  console.log(test);
 
   return (
     <div
@@ -69,17 +74,10 @@ export const DetailsHero = ({ movie }: any) => {
             <p className="text-sm text-[#D4D4D8] mb-5">{movie.overview}</p>
 
             <p className="text-sm text-[#D4D4D8] mb-5">
-              <span className="text-[white] font-semibold">Starring</span> name · name · name · name · name
+            <span className="text-[white] font-semibold">Starring {test}</span> 
             </p>
 
-            <Button
-              variant="default"
-              // onClick={"f"}
-              className="rounded-[10px] border border-[#FFFFFF33] bg-[#FFFFFF0D]"
-            >
-              <CalendarDays className="text-sm text-[#D4D4D8]" />
-              Watch trailer
-            </Button>
+            
 
             <Trailer />
           </div>
@@ -88,3 +86,5 @@ export const DetailsHero = ({ movie }: any) => {
     </div>
   );
 };
+
+// name · name · name · name · name

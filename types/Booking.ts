@@ -25,3 +25,7 @@ export type TicketData = {
   holderName: string;
   holderPhone: string;
 };
+
+export type Credits = {
+  
+}

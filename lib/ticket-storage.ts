@@ -16,4 +16,4 @@ export const loadTicket = (): TicketData | null => {
   }
 };
 
-export const maskPhone = (phone: string) => `•••• ••${phone.slice(-2)}`;
+export const maskPhone = (phone: string) => `•••• ••••${phone.slice(8)}`;
