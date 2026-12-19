@@ -1,6 +1,7 @@
 export type ScannedTicket = {
   bookingId: string;
   movieTitle: string;
+  posterPath?: string | null;
   date: string;
   showtime: string;
   hallId: string;

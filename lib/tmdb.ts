@@ -2,18 +2,19 @@ import { hallIds, SHOWTIMES } from "@/constants/hall";
 import type { Movie } from "@/types/movie";
 import { cache } from "react";
 
-
 export const requestMovieData = async <T> (path: string): Promise<T | undefined> => {
-
   try {
     const apiKey = process.env.TMDB_API_KEY;
 
-    const response = await fetch(`https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}`, { next:{revalidate: 3600 } });
-    const result = await response.json();
+    const response = await fetch(`https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}`, { next: { revalidate: 3600 } });
 
-    return result;
+    // TMDB олдохгүй id дээр 404 буцаадаг. Тэр үед undefined буцаана
+    if (!response.ok) return undefined;
+
+    return await response.json();
   } catch (error) {
     console.log(error);
+    return undefined;
   }
 };
 
@@ -30,7 +31,7 @@ export const getNowPlayingMovies = cache(async() => {
   }
 
   return movies.results.map((movie, index) => ({ ...movie, ...getSlot(index) }));
-}); 
+});
 
 export const getMovieDetails = cache(async (id: string) => {
   const movie = await requestMovieData<Movie>(id);
@@ -46,25 +47,17 @@ export const getMovieDetails = cache(async (id: string) => {
   };
 });
 
-
 export const requestAuthorData = async <T> (path: string): Promise<T | undefined> => {
-
   try {
     const apiKey = process.env.TMDB_API_KEY;
 
-    const response = await fetch(`https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}&append_to_response=videos,credits`, { next:{revalidate: 3600 } });
-    const result = await response.json();
-    
-    return result;
+    const response = await fetch(`https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}&append_to_response=videos,credits`, { next: { revalidate: 3600 } });
+
+    if (!response.ok) return undefined;
+
+    return await response.json();
   } catch (error) {
     console.log(error);
+    return undefined;
   }
 };
-
-
-
-// https://api.themoviedb.org/3/movie/11?api_key=api_key&append_to_response=videos,credits
-
-// https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}
-// https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}&append_to_response=videos,credits
-

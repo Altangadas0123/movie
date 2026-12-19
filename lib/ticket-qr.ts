@@ -2,12 +2,12 @@ import { z } from "zod";
 import type { TicketData } from "@/types/Booking";
 import type { ScannedTicket } from "@/types/scan";
 
-// "Box Office" тасалбарыг бусад QR-аас ялгах тэмдэг
 const PREFIX = "BOXOFFICE1:";
 
 const qrSchema = z.object({
   id: z.string(),
   t: z.string(),
+  po: z.string().optional(),
   d: z.string(),
   s: z.string(),
   h: z.string(),
@@ -17,12 +17,12 @@ const qrSchema = z.object({
   ph: z.string(),
 });
 
-// Тасалбарыг QR-д хийх текст болгоно (түлхүүрийг богино байлгав)
 export const encodeTicketQr = (ticket: TicketData) =>
   PREFIX +
   JSON.stringify({
     id: ticket.bookingId,
     t: ticket.movieTitle,
+    po: ticket.posterPath ?? undefined,
     d: ticket.date,
     s: ticket.showtime,
     h: String(ticket.hallId),
@@ -32,7 +32,6 @@ export const encodeTicketQr = (ticket: TicketData) =>
     ph: ticket.holderPhone.slice(-2),
   });
 
-// QR-аас уншсан текстийг шалгаж буцаана. Буруу бол null
 export const parseTicketQr = (text: string): ScannedTicket | null => {
   if (!text.startsWith(PREFIX)) return null;
 
@@ -46,6 +45,7 @@ export const parseTicketQr = (text: string): ScannedTicket | null => {
     return {
       bookingId: data.id,
       movieTitle: data.t,
+      posterPath: data.po,
       date: data.d,
       showtime: data.s,
       hallId: data.h,
