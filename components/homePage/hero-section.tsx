@@ -5,7 +5,7 @@ import { Movie } from '@/types/movie';
 import Link from 'next/link';
 
 type HeroSectionProps = {
-  hero: Movie;
+  hero?: Movie;
   onGetTickets?: () => void;
   onBrowseLineup?: () => void;
 };
@@ -13,6 +13,17 @@ type HeroSectionProps = {
 
 
 export const HeroSection = ({ hero, onGetTickets, onBrowseLineup,}: HeroSectionProps) => {
+  if (!hero) {
+    return (
+      <section className="relative isolate overflow-hidden w-full rounded-[22px] bg-neutral-950 px-6 py-16 text-white sm:px-12 lg:max-w-7xl">
+        <h1 className="text-3xl font-black tracking-[-0.04em]">Movies unavailable</h1>
+        <p className="mt-3 text-sm text-[#D4D4D8]">
+          Movie data could not be loaded. Please try again later.
+        </p>
+      </section>
+    );
+  }
+
   const genres = hero.genre_ids
     ?.map((id) => GENRES[id])
     .filter(Boolean)
