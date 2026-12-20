@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarDays, Star, Clock3 } from "lucide-react";
+import { ArrowLeft, Star, Clock3 } from "lucide-react";
 import { Button } from "../../../../../components/ui/button";
 import { GENRES } from "@/constants/genres";
 import Link from "next/link";
@@ -13,7 +13,38 @@ type CastMember = {
   name: string;
 };
 
-export const DetailsHero = ({ movie, details }: any) => {
+type Video = {
+  key: string;
+  name?: string;
+  site?: string;
+  type?: string;
+  official?: boolean;
+};
+
+type DetailsHeroMovie = {
+  id: number;
+  title: string;
+  backdrop_path?: string | null;
+  poster_path?: string | null;
+  overview?: string;
+  vote_average?: number;
+  genre_ids?: number[];
+  genres?: GenreItem[];
+  runtime?: number;
+  hall?: string;
+};
+
+type DetailsHeroData = {
+  credits?: { cast?: CastMember[] };
+  videos?: { results?: Video[] };
+};
+
+type DetailsHeroProps = {
+  movie: DetailsHeroMovie;
+  details?: DetailsHeroData;
+};
+
+export const DetailsHero = ({ movie, details }: DetailsHeroProps) => {
   const genreNames: string[] = Array.isArray(movie?.genres)
     ? movie.genres.map((g: GenreItem) => g.name).filter(Boolean)
     : Array.isArray(movie?.genre_ids)
@@ -22,7 +53,7 @@ export const DetailsHero = ({ movie, details }: any) => {
 
   const genres = genreNames.join(" · ");
 
-  const credits = details.credits.cast;
+  const credits = details?.credits?.cast ?? [];
   const firstFive = credits.slice(0, 5);
   const castNames = firstFive.map((actor: CastMember) => actor.name).join(" · ");
 
@@ -82,7 +113,10 @@ export const DetailsHero = ({ movie, details }: any) => {
 
             
 
-            <Trailer />
+            <Trailer
+              title={movie.title}
+              videos={details?.videos?.results}
+            />
           </div>
         </div>
       </div>
