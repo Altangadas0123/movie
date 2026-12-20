@@ -20,7 +20,7 @@ export const markCheckedIn = (bookingId: string) => {
   }
 };
 
-// /scan хуудаснаас /check-in руу дамжуулах тасалбар
+
 export const saveScannedTicket = (ticket: ScannedTicket) => {
   sessionStorage.setItem(SCANNED_KEY, JSON.stringify(ticket));
 };

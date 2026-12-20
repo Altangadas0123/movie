@@ -35,12 +35,25 @@ type FormProps = {
   setBooking: (booking: boolean) => void;
 };
 
-export const Form = ({ movieTitle, posterPath, selectedDate, showtime, hallId, seats, totalPrice, booking, setBooking, }: FormProps) => {
+export const Form = ({
+  movieTitle,
+  posterPath,
+  selectedDate,
+  showtime,
+  hallId,
+  seats,
+  totalPrice,
+  booking,
+  setBooking,
+}: FormProps) => {
   const router = useRouter();
   const [errors, setErrors] = useState<BookingFormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
 
     const formData = new FormData(event.currentTarget);
     const result = bookingSchema.safeParse({
@@ -63,20 +76,48 @@ export const Form = ({ movieTitle, posterPath, selectedDate, showtime, hallId, s
     }
 
     setErrors({});
+    setSubmitError(null);
+    setSubmitting(true);
 
-    saveTicket({
-      bookingId: crypto.randomUUID(),
-      movieTitle,
-      posterPath,
-      date: selectedDate.toISOString(),
-      showtime,
-      hallId,
-      seats,
-      totalPrice,
-      holderName: result.data.fullName,
-      holderPhone: result.data.phone,
-    });
-    router.push("/ticket");
+    try {
+      const response = await fetch("/api/tickets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          movieName: movieTitle,
+          date: selectedDate.toISOString(),
+          showtime,
+          hall: String(hallId),
+          seats: seats.map((seat) => seat.id),
+          ticketHolder: result.data.fullName,
+          phoneNumber: result.data.phone,
+          total: totalPrice,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Request failed");
+
+      const { id } = (await response.json()) as { id: string };
+
+      // Blob-д амжилттай хадгалагдсаны дараа л үргэлжилнэ
+      saveTicket({
+        bookingId: id,
+        movieTitle,
+        posterPath,
+        date: selectedDate.toISOString(),
+        showtime,
+        hallId,
+        seats,
+        totalPrice,
+        holderName: result.data.fullName,
+        holderPhone: result.data.phone,
+      });
+      router.push("/ticket");
+    } catch {
+      setSubmitError("Could not save your booking. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const clearFieldError = (field: keyof BookingFormValues) => {
@@ -195,12 +236,21 @@ export const Form = ({ movieTitle, posterPath, selectedDate, showtime, hallId, s
 
         <Button
           type="submit"
-          disabled={seats.length === 0}
+          disabled={seats.length === 0 || submitting}
           className="w-full h-12 flex justify-center items-center rounded-[10px] border border-[#000000] bg-[#E5E5E5] text-[#171717]"
         >
           <ShieldCheck />
-          Confirm booking · ₮ {totalPrice.toLocaleString()}
+          {submitting
+            ? "Saving..."
+            : `Confirm booking · ₮ ${totalPrice.toLocaleString()}`}
         </Button>
+
+        {submitError && (
+          <p role="alert" className="text-sm text-[#F87171]">
+            {submitError}
+          </p>
+        )}
+
         <p className="w-full flex justify-center text-[10px] text-[#A1A1A1]">
           Keep your ticket link private. Your QR code is your entry pass.
         </p>
