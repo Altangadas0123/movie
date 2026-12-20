@@ -32,13 +32,13 @@ const TicketPage = () => {
   return (
     <div className="w-full h-fit flex justify-center">
       <div className="w-88 flex flex-col py-8">
-        <div className="h-6 flex items-center font-semibold text-xl text-[#FAFAFA] mb-5.5">Booking confirmed</div>
+        <div className="h-6 flex items-center font-semibold text-xl text-[#0A0A0A] dark:text-[#FAFAFA] mb-5.5">Booking confirmed</div>
 
         <div ref={ticketRef} className="mb-4">
           <Ticket data={ticket} />
         </div>
 
-        <div className="font-semibold text-sm text-[#FAFAFA] mb-1.25">Save your ticket before you leave.</div>
+        <div className="font-semibold text-sm dark:text-[#FAFAFA] mb-1.25">Save your ticket before you leave.</div>
         <div className="flex text-sm text-[#A1A1A1] mb-3.75">
           Download it or take a screenshot with the QR code visible.
         </div>

@@ -27,7 +27,7 @@ export const TicketMovie = ({ title, posterPath, date }: TicketMovieProps) => {
       </div>
 
       <div className="flex flex-col gap-1">
-        <h2 className="font-semibold text-lg text-[#FAFAFA] leading-tight">{title}</h2>
+        <h2 className="font-semibold text-lg dark:text-[#FAFAFA] leading-tight">{title}</h2>
         <p className="text-sm text-[#A1A1A1]">{format(new Date(date), "EEE, MMM d")}</p>
       </div>
     </div>

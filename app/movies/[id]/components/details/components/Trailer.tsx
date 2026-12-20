@@ -45,7 +45,7 @@ export const Trailer = ({ title, videos = [] }: TrailerProps) => {
           <Button
             variant="default"
             disabled={!trailer}
-            className="rounded-[10px] border border-[#FFFFFF33] bg-[#FFFFFF0D]"
+            className="rounded-[10px] border border-[#FFFFFF33] bg-[#000000c0] hover:bg-[#2c2c2cc0] text-[#D4D4D8] dark:bg-[#FFFFFF33] dark:hover:bg-[#2c2c2cc0]"
           >
             <CalendarDays className="text-sm text-[#D4D4D8]" />
             Watch trailer

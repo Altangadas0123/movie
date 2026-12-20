@@ -31,7 +31,7 @@ const SeatRow = ({
     <div className="w-fit flex justify-center items-center gap-6">
       <div
         aria-hidden="true"
-        className="w-3 h-3.75 text-[10px] flex justify-center items-center leading-3.25 text-[#A1A1A1]"
+        className="w-3 h-3.75 text-[10px] flex justify-center items-center leading-3.25 text-[#737373] dark:text-[#A1A1A1]"
       >
         {rowLabel}
       </div>
@@ -61,12 +61,12 @@ const SeatRow = ({
                   onClick={() => toggleSeat(seatId)}
                   className={`w-8 h-8 flex justify-center pt-2 pb-2.75 border-x-0 border-t-0 border-b-[3px] rounded-t-[10px] rounded-b-[3px] text-[10px] ${
                     isTaken
-                      ? "border-[#52525B] bg-[#27272A] text-[#71717A]"
+                      ? "border-[#82181A] bg-[#27272A] text-[#FAFAFA]"
                       : isActive
-                        ? "border-[#9F0712] bg-[#E5E5E5] text-[#171717] hover:bg-[#f2f2f295]"
+                        ? "border-[#9F0712] bg-[#171717] text-[#FAFAFA] hover:bg-[#f2f2f295] dark:bg-[#E5E5E5] dark:text-[#171717]"
                         : isVipRow
-                          ? "border-[#E17100] bg-[#FE9A0033] text-[#FEE685] hover:bg-[#92400E]"
-                          : "border-[#71717B] bg-[#71717B33] text-[#FAFAFA]"
+                          ? "border-[#E17100] bg-[#FE9A0033] text-[#461901] hover:bg-[#92400E] dark:text-[#FEE685]"
+                          : "border-[#71717B] bg-[#71717B33] text-[#0A0A0A] dark:text-[#FAFAFA]"
                   }`}
                 >
                   {seatNumber}
@@ -79,7 +79,7 @@ const SeatRow = ({
 
       <div
         aria-hidden="true"
-        className="w-3 h-3.75 text-[10px] flex justify-center items-center leading-3.25 text-[#A1A1A1]"
+        className="w-3 h-3.75 text-[10px] flex justify-center items-center leading-3.25 text-[#737373] dark:text-[#A1A1A1]"
       >
         {rowLabel}
       </div>

@@ -16,7 +16,7 @@ export const ScannerCard = ({ videoRef, status, error, onStart, onStop }: Scanne
   const isActive = status === "scanning" || status === "starting";
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-[#404040] bg-[#171717] p-5">
+    <div className="flex flex-col gap-4 rounded-2xl border dark:border-[#404040] dark:bg-[#171717] p-5">
       <CameraFrame videoRef={videoRef} status={status} />
 
       {error && (
@@ -27,7 +27,7 @@ export const ScannerCard = ({ videoRef, status, error, onStart, onStop }: Scanne
 
       <Button
         onClick={isActive ? onStop : onStart}
-        className="w-full h-10.5 rounded-[10px] bg-[#E5E5E5] font-medium text-sm text-[#171717] hover:bg-[#dededeb4]"
+        className="w-full h-10.5 rounded-[10px] dark:bg-[#E5E5E5] font-medium text-sm dark:text-[#171717] hover:bg-[#727070b4]"
       >
         <Camera className="w-4 h-4" />
         {isActive ? "Stop camera" : "Enable camera"}

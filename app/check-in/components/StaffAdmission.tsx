@@ -20,11 +20,11 @@ export const StaffAdmission = ({ checkedIn, onCheckIn }: StaffAdmissionProps) =>
   };
 
   return (
-    <div className="w-full flex flex-col gap-4 rounded-xl border border-[#525252] bg-[#171717] p-4">
+    <div className="w-full flex flex-col gap-4 rounded-xl border border-[#1C1917] dark:border-[#525252] dark:bg-[#171717] p-4">
       <div className="flex items-center justify-between">
-        <p className="font-semibold text-sm text-[#FAFAFA]">Staff admission</p>
+        <p className="font-semibold text-sm dark:text-[#FAFAFA]">Staff admission</p>
         {checkedIn ? (
-          <span className="flex items-center gap-1 text-xs font-medium text-[#4ADE80]">
+          <span className="flex items-center gap-1 text-xs font-medium text-[#A1A1A1]">
             <CircleCheck className="w-4 h-4" />
             Checked in
           </span>
@@ -45,7 +45,7 @@ export const StaffAdmission = ({ checkedIn, onCheckIn }: StaffAdmissionProps) =>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
-          <label htmlFor="staff-pin" className="text-xs text-[#E7E5E4]">
+          <label htmlFor="staff-pin" className="text-xs dark:text-[#E7E5E4]">
             Staff PIN
           </label>
 

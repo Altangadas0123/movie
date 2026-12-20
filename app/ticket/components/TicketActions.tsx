@@ -38,13 +38,13 @@ export const TicketActions = ({ targetRef, fileName }: TicketActionsProps) => {
     <div className="h-12 w-full flex justify-between items-center">
       <Button
         onClick={download}
-        className="w-61.75 h-full rounded-[7px] font-semibold text-sm bg-[#E5E5E5] text-[#171717] hover:bg-[#dededeb4]"
+        className="w-61.75 h-full rounded-[7px] font-semibold text-sm dark:bg-[#E5E5E5] dark:text-[#171717] hover:bg-[#dededeb4]"
       >
         ↓ Download ticket
       </Button>
       <Button
         onClick={share}
-        className="w-24.25 h-full rounded-[7px] font-semibold text-sm border border-[#525252] bg-[#FFFFFF0B] text-[#FAFAFA]"
+        className="w-24.25 h-full rounded-[7px] font-semibold text-sm border border-[#D6D3D1] dark:border-[#525252] bg-[#FFFFFF] dark:bg-[#FFFFFF0B] text-[#0A0A0A] dark:text-[#FAFAFA]"
       >
         Share
       </Button>

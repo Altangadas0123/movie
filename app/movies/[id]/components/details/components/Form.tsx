@@ -162,11 +162,11 @@ export const Form = ({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={`${booking ? "flex" : "hidden"} absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-lg h-fit rounded-[14px] flex-col gap-4 p-4 bg-[#171717]`}
+      className={`${booking ? "flex" : "hidden"} absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-lg h-fit rounded-[14px] flex-col gap-4 p-4 border bg-[white] dark:bg-[#171717]`}
     >
       <div className="flex flex-col gap-2">
         <div className="flex justify-between">
-          <h2 className="font-medium text-2xl text-[#FAFAFA]">
+          <h2 className="font-medium text-2xl dark:text-[#FAFAFA]">
             You’re almost there.
           </h2>
           <Button
@@ -185,12 +185,12 @@ export const Form = ({
         </p>
       </div>
 
-      <div className="flex flex-col rounded-[14px] border border-[#525252] p-4.25 bg-[#2626264D]">
-        <p className="font-semibold text-sm text-[#FAFAFA] mb-1">{movieTitle}</p>
+      <div className="flex flex-col rounded-[14px] border dark:border-[#525252] p-4.25 dark:bg-[#2626264D]">
+        <p className="font-semibold text-sm dark:text-[#FAFAFA] mb-1">{movieTitle}</p>
         <p className="text-xs text-[#A1A1A1] mb-4">
           {format(selectedDate, "EEE, MMM d, yyyy")} · {showtime} · Hall {hallId}
         </p>
-        <div className="flex flex-wrap gap-2 mb-4">
+        {/* <div className="flex flex-wrap gap-2 mb-4">
           {seats.length > 0 ? (
             seats.map((seat) => (
               <span
@@ -203,10 +203,10 @@ export const Form = ({
           ) : (
             <p className="text-xs text-[#A1A1A1]">No seats selected.</p>
           )}
-        </div>
+        </div> */}
         <div className="h-8.25 flex border-t items-baseline-last justify-between border-[#525252]">
-          <p className="text-[#FAFAFA]">{seats.length} tickets</p>
-          <p className="text-[#FAFAFA]">₮ {totalPrice.toLocaleString()}</p>
+          <p className="dark:text-[#FAFAFA]">{seats.length} tickets</p>
+          <p className="font-bold dark:text-[#FAFAFA]">₮ {totalPrice.toLocaleString()}</p>
         </div>
       </div>
 
@@ -214,7 +214,7 @@ export const Form = ({
         <div className="flex flex-col justify-between">
           <label
             htmlFor="booking-full-name"
-            className="font-medium text-sm text-[#FAFAFA]"
+            className="font-medium text-sm dark:text-[#FAFAFA]"
           >
             Full name *
           </label>
@@ -242,7 +242,7 @@ export const Form = ({
         <div className="flex flex-col justify-between">
           <label
             htmlFor="booking-phone"
-            className="font-medium text-sm text-[#FAFAFA]"
+            className="font-medium text-sm dark:text-[#FAFAFA]"
           >
             Phone number *
           </label>
@@ -271,7 +271,7 @@ export const Form = ({
         <Button
           type="submit"
           disabled={seats.length === 0 || submitting}
-          className="w-full h-12 flex justify-center items-center rounded-[10px] border border-[#000000] bg-[#E5E5E5] text-[#171717]"
+          className="w-full h-12 flex justify-center items-center rounded-[10px] border dark:border-[#000000] dark:bg-[#E5E5E5] dark:text-[#171717] dark:hover:bg-[#a5a4a4]"
         >
           <ShieldCheck />
           {submitting

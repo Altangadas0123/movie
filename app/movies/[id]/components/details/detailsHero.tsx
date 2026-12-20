@@ -67,7 +67,7 @@ export const DetailsHero = ({ movie, details }: DetailsHeroProps) => {
       <div className="pointer-events-none absolute inset-0 z-0 bg-linear-to-b from-zinc-950/80 via-zinc-950/40 to-zinc-950/95" />
 
       <Link className="z-10" href="/">
-        <Button variant="default" className="flex w-fit ">
+        <Button variant="default" className="flex w-fit bg-[#000000c0] hover:bg-[#2c2c2cc0] dark:bg-transparent dark:hover:bg-[#0e0e0ed0]">
           <ArrowLeft className="w-3.75 h-3.75 flex items-center justify-center text-[#9F9FA9]" />
 
           <p className="text-xs text-[#9F9FA9]">Back to movies</p>

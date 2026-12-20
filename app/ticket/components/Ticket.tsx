@@ -11,11 +11,11 @@ type TicketProps = {
 
 export const Ticket = ({ data }: TicketProps) => {
   return (
-    <div className="w-full flex flex-col items-center rounded-xl border overflow-hidden border-[#525252] bg-[#0A0A0A]">
+    <div className="w-full flex flex-col items-center rounded-xl border overflow-hidden dark:border-[#525252] dark:bg-[#0A0A0A]">
       <div className="w-full flex flex-col">
-        <div className="w-full h-9 flex items-center justify-between pr-4 pl-5.75 bg-[#E5E5E5]">
-          <p className="flex w-25 font-semibold text-sm text-[#171717]">▣ Box Office</p>
-          <p className="text-xs text-[#171717]">ADMIT {data.seats.length}</p>
+        <div className="w-full h-9 flex items-center justify-between pr-4 pl-5.75 bg-[#171717] dark:bg-[#E5E5E5]">
+          <p className="flex w-25 font-semibold text-sm text-[#FAFAFA] dark:text-[#171717]">▣ Box Office</p>
+          <p className="text-xs text-[#FAFAFA] dark:text-[#171717]">ADMIT {data.seats.length}</p>
         </div>
 
         <TicketMovie title={data.movieTitle} posterPath={data.posterPath} date={data.date} />
@@ -32,7 +32,7 @@ export const Ticket = ({ data }: TicketProps) => {
         <div className="bg-white p-2 rounded-sm">
           <QRCodeSVG value={encodeTicketQr(data)} size={180} />
         </div>
-        <p className="font-semibold text-xs text-[#FAFAFA]">Scan at the entrance</p>
+        <p className="font-semibold text-xs dark:text-[#FAFAFA]">Scan at the entrance</p>
       </div>
     </div>
   );

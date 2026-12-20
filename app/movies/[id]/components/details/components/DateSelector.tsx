@@ -58,15 +58,15 @@ export const DateSelector = ({
               key={date.toISOString()}
               className={
                 isActive
-                  ? "w-24 h-16 flex flex-col items-center justify-center gap-1.5 rounded-[14px] border border-[black] bg-[#E5E5E5] shrink-0 hover:bg-[#bbbaba]"
-                  : "w-24 h-16 flex flex-col items-center justify-center gap-1.5 rounded-[14px] border border-[#525252] bg-[#FFFFFF0B] shrink-0 hover:bg-[#fcfcfc1a]"
+                  ? "w-24 h-16 flex flex-col items-center justify-center gap-1.5 rounded-[14px] border border-[black] bg-[#171717] shrink-0 hover:bg-[#5a5a5a] dark:bg-[#E5E5E5] dark:hover:bg-[#5a5a5a]"
+                  : "w-24 h-16 flex flex-col items-center justify-center gap-1.5 rounded-[14px] border border-[#D6D3D1] bg-[#FFFFFF] shrink-0 hover:bg-[#8686867a] dark:bg-[#FFFFFF0B] dark:border-[#525252] dark:hover:bg-[#8686867a]"
               }
             >
               <span
                 className={
                   isActive
-                    ? "font-medium text-[10px] text-[#171717] uppercase"
-                    : "font-medium text-[10px] text-[#FAFAFA] uppercase"
+                    ? "font-medium text-[10px] text-[#FAFAFA] uppercase dark:text-[#171717]"
+                    : "font-medium text-[10px] text-[#0A0A0A] uppercase dark:text-[#FAFAFA]"
                 }
               >
                 {index === 0 ? "TODAY" : format(date, "EEE")}
@@ -74,8 +74,8 @@ export const DateSelector = ({
               <span
                 className={
                   isActive
-                    ? "font-medium text-sm text-[#171717]"
-                    : "font-medium text-sm text-[#FAFAFA]"
+                    ? "font-medium text-sm text-[#FAFAFA] dark:text-[#171717]"
+                    : "font-medium text-sm text-[#0A0A0A] dark:text-[#FAFAFA]"
                 }
               >
                 {format(date, "MMM d")}
@@ -92,7 +92,7 @@ export const DateSelector = ({
         className={`w-fit h-12 radius-[10px] ${
           isPast
             ? "border border-[#4a48487c] bg-[#928f8f22] text-[#d1d0d04b]"
-            : "border border-[#525252] bg-[#E5E5E51A]"
+            : "border border-[#171717] bg-[#1717171A] dark:border-[#E5E5E5] dark:bg-[#E5E5E51A] text-[#171717] dark:text-[#E7E5E4] dark:hover:bg-[#8382829d]"
         }`}
       >
         {!movie.time

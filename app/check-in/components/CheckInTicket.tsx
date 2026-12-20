@@ -13,10 +13,10 @@ export const CheckInTicket = ({ ticket }: CheckInTicketProps) => {
     : undefined;
 
   return (
-    <div className="w-full flex flex-col rounded-xl border overflow-hidden border-[#525252] bg-[#0A0A0A]">
-      <div className="w-full h-9 flex items-center justify-between pr-4 pl-5.75 bg-[#E5E5E5]">
-        <p className="font-semibold text-sm text-[#171717]">▣ Box Office</p>
-        <p className="text-xs text-[#171717]">ADMIT {ticket.seats.length}</p>
+    <div className="w-full flex flex-col rounded-xl border overflow-hidden dark:border-[#525252] dark:bg-[#0A0A0A]">
+      <div className="w-full h-9 flex items-center justify-between pr-4 pl-5.75 bg-[#171717] dark:bg-[#E5E5E5]">
+        <p className="font-semibold text-sm text-[#FAFAFA] dark:text-[#171717]">▣ Box Office</p>
+        <p className="text-xs text-[#FAFAFA] dark:text-[#171717]">ADMIT {ticket.seats.length}</p>
       </div>
 
       <div className="w-full flex items-center px-4 py-4 gap-4">
@@ -27,20 +27,20 @@ export const CheckInTicket = ({ ticket }: CheckInTicketProps) => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <h2 className="font-semibold text-lg text-[#FAFAFA] leading-tight">{ticket.movieTitle}</h2>
+          <h2 className="font-semibold text-lg dark:text-[#FAFAFA] leading-tight">{ticket.movieTitle}</h2>
           <p className="text-sm text-[#A1A1A1]">{format(new Date(ticket.date), "EEEE, MMMM d, yyyy")}</p>
         </div>
       </div>
 
-      <div className="w-full flex gap-6 px-4 py-4 border-t border-[#525252]">
+      <div className="w-full flex gap-6 px-4 py-4 border-t border-[#E5E5E5] dark:border-[#525252]">
         <div className="flex flex-col gap-1">
           <p className="text-xs text-[#A1A1A1]">Showtime</p>
-          <p className="font-semibold text-xl text-[#FAFAFA]">{ticket.showtime}</p>
+          <p className="font-semibold text-xl dark:text-[#FAFAFA]">{ticket.showtime}</p>
         </div>
 
         <div className="flex flex-col gap-1">
           <p className="text-xs text-[#A1A1A1]">Hall</p>
-          <p className="font-semibold text-xl text-[#FAFAFA]">{ticket.hallId}</p>
+          <p className="font-semibold text-xl dark:text-[#FAFAFA]">{ticket.hallId}</p>
         </div>
 
         <div className="flex flex-col gap-1">
@@ -49,7 +49,7 @@ export const CheckInTicket = ({ ticket }: CheckInTicketProps) => {
             {ticket.seats.map((seat) => (
               <span
                 key={seat}
-                className="px-2.5 py-1 rounded-md border border-[#525252] bg-[#262626] text-xs font-medium text-[#FAFAFA]"
+                className="px-2.5 py-1 rounded-md border border-[#D6D3D1] dark:border-[#525252] bg-[#F5F5F5] dark:bg-[#262626] text-xs font-medium dark:text-[#FAFAFA]"
               >
                 {seat}
               </span>
@@ -58,12 +58,12 @@ export const CheckInTicket = ({ ticket }: CheckInTicketProps) => {
         </div>
       </div>
 
-      <div className="w-full flex flex-col gap-1.5 px-4 py-4 border-t border-[#525252] bg-[#171717]">
+      <div className="w-full flex flex-col gap-1.5 px-4 py-4 border-t dark:border-[#525252] bg-[#F5F5F580] dark:bg-[#171717]">
         <p className="text-xs text-[#A1A1A1]">Ticket holder</p>
-        <p className="font-semibold text-base text-[#FAFAFA]">{ticket.holderName}</p>
+        <p className="font-semibold text-base dark:text-[#FAFAFA]">{ticket.holderName}</p>
         <p className="text-xs text-[#A1A1A1]">{maskPhone(ticket.phoneLast2)}</p>
-        <p className="text-sm text-[#A1A1A1]">
-          Total <span className="font-bold text-[#FAFAFA]">₮ {ticket.totalPrice.toLocaleString()}</span>
+        <p className="text-sm text-[#0A0A0A] dark:text-[#FAFAFA]">
+          Total <span className="font-bold text-[#0A0A0A] dark:text-[#FAFAFA]">₮ {ticket.totalPrice.toLocaleString()}</span>
         </p>
         <p className="text-[10px] tracking-wide text-[#A1A1A1] break-all uppercase">{ticket.bookingId}</p>
       </div>
