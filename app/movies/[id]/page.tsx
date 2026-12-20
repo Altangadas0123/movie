@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { DetailsHero } from "@/app/movies/[id]/components/details/detailsHero";
+import type { DetailsHeroData } from "@/app/movies/[id]/components/details/detailsHero";
 import { DetailsMain } from "@/app/movies/[id]/components/details/detailsMain";
 import { HALLS, hallIds } from "@/constants/hall";
 import { getMovieDetails, requestAuthorData } from "@/lib/tmdb";
@@ -21,7 +22,7 @@ const DetailsContent = async ({ params }: DetailsPageProps) => {
   // Кино олдохгүй бол app/not-found.tsx харагдана
   if (!movie) notFound();
 
-  const details = await requestAuthorData(id);
+  const details = await requestAuthorData<DetailsHeroData>(id);
 
   const hallId: HallId = isHallId(movie.hall) ? movie.hall : "A";
   const hallConfig = HALLS[hallId];

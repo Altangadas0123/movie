@@ -34,7 +34,7 @@ type DetailsHeroMovie = {
   hall?: string;
 };
 
-type DetailsHeroData = {
+export type DetailsHeroData = {
   credits?: { cast?: CastMember[] };
   videos?: { results?: Video[] };
 };
