@@ -24,7 +24,8 @@ export async function POST(request: Request) {
   try {
     const id = await saveValues(parsed.data);
     return NextResponse.json({ id }, { status: 201 });
-  } catch {
+  } catch (error) {
+    console.error("Failed to save ticket to Vercel Blob:", error);
     return NextResponse.json({ error: "Failed to save ticket." }, { status: 500 });
   }
 }
