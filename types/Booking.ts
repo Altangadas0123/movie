@@ -3,6 +3,7 @@ import type { HALLS } from "@/constants/hall";
 export type HallId = keyof typeof HALLS;
 
 export type MovieShowtime = {
+  id: number;
   title: string;
   time?: string;
   poster_path?: string | null;

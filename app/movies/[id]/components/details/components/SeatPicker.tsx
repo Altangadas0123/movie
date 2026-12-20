@@ -10,10 +10,20 @@ type SeatPickerProps = {
   hallId: HallId;
   isTimeSelected: boolean;
   activeSeat: string[];
+  takenSeats: string[];
+  availabilityError: string | null;
   toggleSeat: (seatId: string) => void;
 };
 
-export const SeatPicker = ({ hall, hallId, isTimeSelected, activeSeat, toggleSeat }: SeatPickerProps) => {
+export const SeatPicker = ({
+  hall,
+  hallId,
+  isTimeSelected,
+  activeSeat,
+  takenSeats,
+  availabilityError,
+  toggleSeat,
+}: SeatPickerProps) => {
   return (
     <div className="flex flex-col gap-6">
       <StepHeader step="02" title="Find your favorite seat" rightText={`Hall ${hallId}`} />
@@ -21,7 +31,12 @@ export const SeatPicker = ({ hall, hallId, isTimeSelected, activeSeat, toggleSea
       <div className="flex flex-col items-center">
         {isTimeSelected ? (
           <div className="w-full h-[507.5px] flex items-center justify-center">
-            <Hall hall={hall} toggleSeat={toggleSeat} activeSeat={activeSeat} />
+            <Hall
+              hall={hall}
+              toggleSeat={toggleSeat}
+              activeSeat={activeSeat}
+              takenSeats={takenSeats}
+            />
           </div>
         ) : (
           <div className="w-full h-fit flex items-center justify-center">
@@ -30,6 +45,11 @@ export const SeatPicker = ({ hall, hallId, isTimeSelected, activeSeat, toggleSea
         )}
 
         <Legend />
+        {availabilityError && (
+          <p role="status" className="mt-2 text-sm text-[#F87171]">
+            {availabilityError}
+          </p>
+        )}
       </div>
     </div>
   );

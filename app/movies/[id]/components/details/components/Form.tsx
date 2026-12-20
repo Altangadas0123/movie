@@ -24,7 +24,9 @@ type BookingFormValues = z.infer<typeof bookingSchema>;
 type BookingFormErrors = Partial<Record<keyof BookingFormValues, string>>;
 
 type FormProps = {
+  movieId: number;
   movieTitle: string;
+  showDate: string;
   posterPath?: string | null;
   selectedDate: Date;
   showtime: string;
@@ -33,10 +35,13 @@ type FormProps = {
   totalPrice: number;
   booking: boolean;
   setBooking: (booking: boolean) => void;
+  onSeatsTaken: (seatIds: string[]) => void;
 };
 
 export const Form = ({
+  movieId,
   movieTitle,
+  showDate,
   posterPath,
   selectedDate,
   showtime,
@@ -45,6 +50,7 @@ export const Form = ({
   totalPrice,
   booking,
   setBooking,
+  onSeatsTaken,
 }: FormProps) => {
   const router = useRouter();
   const [errors, setErrors] = useState<BookingFormErrors>({});
@@ -84,6 +90,8 @@ export const Form = ({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          movieId,
+          showDate,
           movieName: movieTitle,
           date: selectedDate.toISOString(),
           showtime,
@@ -95,13 +103,35 @@ export const Form = ({
         }),
       });
 
-      if (!response.ok) throw new Error("Request failed");
+      const payload = (await response.json().catch(() => null)) as {
+        id?: unknown;
+        error?: unknown;
+        takenSeats?: unknown;
+      } | null;
 
-      const { id } = (await response.json()) as { id: string };
+      if (response.status === 409) {
+        const takenSeats = Array.isArray(payload?.takenSeats)
+          ? payload.takenSeats.filter(
+              (seatId): seatId is string => typeof seatId === "string",
+            )
+          : [];
+        onSeatsTaken(takenSeats);
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          typeof payload?.error === "string"
+            ? payload.error
+            : "Could not save your booking. Please try again.",
+        );
+      }
+      if (typeof payload?.id !== "string") {
+        throw new Error("The booking was saved but its ticket ID was missing.");
+      }
 
       // Blob-д амжилттай хадгалагдсаны дараа л үргэлжилнэ
       saveTicket({
-        bookingId: id,
+        bookingId: payload.id,
         movieTitle,
         posterPath,
         date: selectedDate.toISOString(),
@@ -113,8 +143,12 @@ export const Form = ({
         holderPhone: result.data.phone,
       });
       router.push("/ticket");
-    } catch {
-      setSubmitError("Could not save your booking. Please try again.");
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Could not save your booking. Please try again.",
+      );
     } finally {
       setSubmitting(false);
     }

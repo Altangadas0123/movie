@@ -7,14 +7,24 @@ type ScreenSeatsProps = {
   hall: HallConfig;
   toggleSeat: (seatId: string) => void;
   activeSeat: string[];
+  takenSeats: string[];
 };
 
-type SeatRowProps = Pick<ScreenSeatsProps, "activeSeat" | "toggleSeat"> & {
+type SeatRowProps = Pick<
+  ScreenSeatsProps,
+  "activeSeat" | "takenSeats" | "toggleSeat"
+> & {
   hall: HallConfig;
   rowLabel: string;
 };
 
-const SeatRow = ({ hall, rowLabel, toggleSeat, activeSeat }: SeatRowProps) => {
+const SeatRow = ({
+  hall,
+  rowLabel,
+  toggleSeat,
+  activeSeat,
+  takenSeats,
+}: SeatRowProps) => {
   const isVipRow = hall.vipRows.includes(rowLabel);
 
   return (
@@ -32,7 +42,8 @@ const SeatRow = ({ hall, rowLabel, toggleSeat, activeSeat }: SeatRowProps) => {
           const seatId = `${rowLabel}${seatNumber}`;
           const isRemoved = hall.removed.includes(seatId);
           const hasAisleAfter = hall.aislesAfter.includes(seatNumber);
-          const isActive = activeSeat.includes(seatId);
+          const isTaken = takenSeats.includes(seatId);
+          const isActive = !isTaken && activeSeat.includes(seatId);
 
           return (
             <div
@@ -44,17 +55,18 @@ const SeatRow = ({ hall, rowLabel, toggleSeat, activeSeat }: SeatRowProps) => {
               ) : (
                 <Button
                   type="button"
-                  aria-label={`Seat ${seatId}${isActive ? ", selected" : ""}`}
+                  aria-label={`Seat ${seatId}${isTaken ? ", taken" : isActive ? ", selected" : ""}`}
                   aria-pressed={isActive}
+                  disabled={isTaken}
                   onClick={() => toggleSeat(seatId)}
-                  className={`w-8 h-8 flex justify-center pt-2 pb-2.75 border-x-0 border-t-0 border-b-[3px] rounded-t-[10px] rounded-b-[3px] text-[10px] text-[#FAFAFA] ${
-                    isVipRow
-                      ? "border-[#E17100] bg-[#FE9A0033] text-[#FEE685] hover:bg-[#92400E]"
-                      : "border-[#71717B] bg-[#71717B33]"
-                  } ${
-                    isActive
-                      ? "border-[#9F0712] bg-[#E5E5E5] text-[#171717] hover:bg-[#f2f2f295]"
-                      : ""
+                  className={`w-8 h-8 flex justify-center pt-2 pb-2.75 border-x-0 border-t-0 border-b-[3px] rounded-t-[10px] rounded-b-[3px] text-[10px] ${
+                    isTaken
+                      ? "border-[#52525B] bg-[#27272A] text-[#71717A]"
+                      : isActive
+                        ? "border-[#9F0712] bg-[#E5E5E5] text-[#171717] hover:bg-[#f2f2f295]"
+                        : isVipRow
+                          ? "border-[#E17100] bg-[#FE9A0033] text-[#FEE685] hover:bg-[#92400E]"
+                          : "border-[#71717B] bg-[#71717B33] text-[#FAFAFA]"
                   }`}
                 >
                   {seatNumber}
@@ -75,7 +87,12 @@ const SeatRow = ({ hall, rowLabel, toggleSeat, activeSeat }: SeatRowProps) => {
   );
 };
 
-export const ScreenSeats = ({ hall, toggleSeat, activeSeat }: ScreenSeatsProps) => (
+export const ScreenSeats = ({
+  hall,
+  toggleSeat,
+  activeSeat,
+  takenSeats,
+}: ScreenSeatsProps) => (
   <div className="flex flex-col items-center justify-center w-141 h-fit space-y-2">
     {Array.from({ length: hall.rows }, (_, index) => {
       const rowLabel = String.fromCharCode(65 + index);
@@ -87,6 +104,7 @@ export const ScreenSeats = ({ hall, toggleSeat, activeSeat }: ScreenSeatsProps) 
           rowLabel={rowLabel}
           toggleSeat={toggleSeat}
           activeSeat={activeSeat}
+          takenSeats={takenSeats}
         />
       );
     })}
