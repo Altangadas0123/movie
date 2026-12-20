@@ -9,6 +9,10 @@ type GenreItem = {
   name: string;
 };
 
+type CastMember = {
+  name: string;
+};
+
 export const DetailsHero = ({ movie, details }: any) => {
   const genreNames: string[] = Array.isArray(movie?.genres)
     ? movie.genres.map((g: GenreItem) => g.name).filter(Boolean)
@@ -20,8 +24,7 @@ export const DetailsHero = ({ movie, details }: any) => {
 
   const credits = details.credits.cast;
   const firstFive = credits.slice(0, 5);
-  const test = firstFive.map(a => a.name)
-  console.log(test);
+  const castNames = firstFive.map((actor: CastMember) => actor.name).join(" · ");
 
   return (
     <div
@@ -74,7 +77,7 @@ export const DetailsHero = ({ movie, details }: any) => {
             <p className="text-sm text-[#D4D4D8] mb-5">{movie.overview}</p>
 
             <p className="text-sm text-[#D4D4D8] mb-5">
-            <span className="text-[white] font-semibold">Starring {test}</span> 
+            <span className="text-[white] font-semibold">Starring {castNames}</span>
             </p>
 
             
