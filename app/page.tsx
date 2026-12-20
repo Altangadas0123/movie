@@ -2,7 +2,6 @@ import { HeroSection } from "@/components/homePage/hero-section";
 import { Movies } from "@/components/homePage/movies";
 
 import { getNowPlayingMovies } from "@/lib/tmdb";
-import { requestAuthorData } from "@/lib/tmdb";
 
 
 const HomePage = async () => {

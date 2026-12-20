@@ -1,9 +1,9 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { DetailsHero } from "@/app/movies/[id]/components/details/detailsHero";
 import { DetailsMain } from "@/app/movies/[id]/components/details/detailsMain";
 import { HALLS, hallIds } from "@/constants/hall";
-import { getMovieDetails } from "@/lib/tmdb";
-import { requestAuthorData } from "@/lib/tmdb";
+import { getMovieDetails, requestAuthorData } from "@/lib/tmdb";
 
 type DetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -11,9 +11,10 @@ type DetailsPageProps = {
 
 type HallId = (typeof hallIds)[number];
 
-const isHallId = (value: unknown): value is HallId => typeof value === "string" && hallIds.includes(value as HallId);
+const isHallId = (value: unknown): value is HallId =>
+  typeof value === "string" && hallIds.includes(value as HallId);
 
-const DetailsPage = async ({ params }: DetailsPageProps) => {
+const DetailsContent = async ({ params }: DetailsPageProps) => {
   const { id } = await params;
   const movie = await getMovieDetails(id);
 
@@ -32,5 +33,11 @@ const DetailsPage = async ({ params }: DetailsPageProps) => {
     </div>
   );
 };
+
+const DetailsPage = ({ params }: DetailsPageProps) => (
+  <Suspense fallback={<div className="p-10 text-center">Loading...</div>}>
+    <DetailsContent params={params} />
+  </Suspense>
+);
 
 export default DetailsPage;
