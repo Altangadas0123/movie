@@ -129,7 +129,6 @@ export const Form = ({
         throw new Error("The booking was saved but its ticket ID was missing.");
       }
 
-      // Blob-д амжилттай хадгалагдсаны дараа л үргэлжилнэ
       saveTicket({
         bookingId: payload.id,
         movieTitle,
@@ -190,20 +189,7 @@ export const Form = ({
         <p className="text-xs text-[#A1A1A1] mb-4">
           {format(selectedDate, "EEE, MMM d, yyyy")} · {showtime} · Hall {hallId}
         </p>
-        {/* <div className="flex flex-wrap gap-2 mb-4">
-          {seats.length > 0 ? (
-            seats.map((seat) => (
-              <span
-                key={seat.id}
-                className="flex justify-center items-center p-3 w-fit h-8.5 rounded-[10px] border border-[#9F0712] text-xs text-[#E7E5E4]"
-              >
-                {seat.id} · ₮ {seat.price.toLocaleString()}
-              </span>
-            ))
-          ) : (
-            <p className="text-xs text-[#A1A1A1]">No seats selected.</p>
-          )}
-        </div> */}
+
         <div className="h-8.25 flex border-t items-baseline-last justify-between border-[#525252]">
           <p className="dark:text-[#FAFAFA]">{seats.length} tickets</p>
           <p className="font-bold dark:text-[#FAFAFA]">₮ {totalPrice.toLocaleString()}</p>
@@ -269,6 +255,7 @@ export const Form = ({
         </div>
 
         <Button
+          onClick={() => setBooking(false)}
           type="submit"
           disabled={seats.length === 0 || submitting}
           className="w-full h-12 flex justify-center items-center rounded-[10px] border dark:border-[#000000] dark:bg-[#E5E5E5] dark:text-[#171717] dark:hover:bg-[#a5a4a4]"
