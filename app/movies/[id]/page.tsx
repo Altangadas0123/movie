@@ -19,7 +19,7 @@ const DetailsContent = async ({ params }: DetailsPageProps) => {
   const { id } = await params;
   const movie = await getMovieDetails(id);
 
-  // Кино олдохгүй бол app/not-found.tsx харагдана
+
   if (!movie) notFound();
 
   const details = await requestAuthorData<DetailsHeroData>(id);
@@ -28,7 +28,7 @@ const DetailsContent = async ({ params }: DetailsPageProps) => {
   const hallConfig = HALLS[hallId];
 
   return (
-    <div className="relative">
+    <div className="relative w-full flex flex-col items-center">
       <DetailsHero movie={movie} details={details} />
       <DetailsMain movie={movie} hall={hallConfig} hallId={hallId} />
     </div>

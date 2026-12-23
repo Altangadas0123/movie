@@ -28,8 +28,8 @@ export const SelectionSummary = ({
 }: SelectionSummaryProps) => {
   return (
     <div
-      className={`${isOpen ? "flex" : "hidden"} fixed right-0 bottom-0 flex-col gap-4 w-full h-101.5 border-t rounded-t-[18px] px-5 border-[#525252] bg-[#FFFFFF]
-      lg:w-75 lg:h-fit lg:rounded-[18px] lg:border lg:border-[#E5E5E5] lg:flex lg:static lg:pt-6.25 lg:pr-6.25 lg:pl-5.75 lg:pb-5.75 dark:bg-[#171717] dark:border-[#525252]`}
+      className={`${isOpen ? "flex" : "hidden"} fixed right-0 bottom-0 flex-col gap-4 w-75 h-101.5 border-t rounded-t-[18px] px-5 border-[#525252] bg-[#FFFFFF]
+       lg:h-fit lg:rounded-[18px] lg:border lg:border-[#E5E5E5] lg:flex lg:static lg:pt-6.25 lg:pr-6.25 lg:pl-5.75 lg:pb-5.75 dark:bg-[#171717] dark:border-[#525252]`}
     >
       <div className="w-full h-14 flex justify-between items-center p-4 mb-4 lg:hidden">
         <div className="font-medium text-[#FAFAFA]">Your movie night</div>

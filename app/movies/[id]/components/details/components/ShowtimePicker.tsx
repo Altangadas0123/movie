@@ -18,13 +18,13 @@ export const ShowtimePicker = ({
   onResetSelection,
 }: ShowtimePickerProps) => {
   return (
-    <>
-      <div className="mb-6">
+    <section className="w-full min-w-0 max-w-full">
+      <div className="mb-6 min-w-0">
         <StepHeader step="01" title="Pick your moment" rightText="Asia/Ulaanbaatar" />
       </div>
 
-      <div className="flex flex-col gap-7 mb-12">
-        <div className="flex">
+      <div className="flex flex-col gap-7 mb-12 min-w-0">
+        <div className=" w-full min-w-0 max-w-full overflow-x-auto pb-1">
           <DateSelector
             movie={movie}
             selectedDate={selectedDate}
@@ -34,6 +34,6 @@ export const ShowtimePicker = ({
           />
         </div>
       </div>
-    </>
+    </section>
   );
 };

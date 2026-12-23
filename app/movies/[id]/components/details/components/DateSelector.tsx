@@ -47,7 +47,7 @@ export const DateSelector = ({
 
   return (
     <div className="flex flex-col gap-7 mb-12">
-      <div className="flex gap-2 overflow-x-auto">
+      <div className="flex gap-2 no-scrollbar overflow-x-auto">
         {days.map((date, index) => {
           const isActive = isSameDay(date, selectedDate);
 

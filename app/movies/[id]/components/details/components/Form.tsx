@@ -36,6 +36,7 @@ type FormProps = {
   booking: boolean;
   setBooking: (booking: boolean) => void;
   onSeatsTaken: (seatIds: string[]) => void;
+  onResetSelection: () => void;
 };
 
 export const Form = ({
@@ -51,6 +52,7 @@ export const Form = ({
   booking,
   setBooking,
   onSeatsTaken,
+  onResetSelection,
 }: FormProps) => {
   const router = useRouter();
   const [errors, setErrors] = useState<BookingFormErrors>({});
@@ -62,6 +64,7 @@ export const Form = ({
     if (submitting) return;
 
     const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
     const result = bookingSchema.safeParse({
       fullName: String(formData.get("fullName") ?? ""),
       phone: String(formData.get("phone") ?? ""),
@@ -141,6 +144,9 @@ export const Form = ({
         holderName: result.data.fullName,
         holderPhone: result.data.phone,
       });
+      form.reset();
+      setBooking(false);
+      onResetSelection();
       router.push("/ticket");
     } catch (error) {
       setSubmitError(

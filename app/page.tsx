@@ -9,15 +9,9 @@ const HomePage = async () => {
 
   const hero = movies[0];
 
-  // const details = await requestAuthorData();
-  // const credits = details.credits.cast;
-  // const firstFive = credits.slice(0, 5);
-  // const test = firstFive.map(a => a.name)
-  // console.log(test);
-
   return (
-    <div className="flex flex-col">
-      <div className="flex flex-col sm:px-8">
+    <div className="flex flex-col px-8">
+      <div className="flex flex-col">
         {<HeroSection hero={hero} />}
       </div>
     <Movies movies={movies}/>

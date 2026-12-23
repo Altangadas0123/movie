@@ -177,6 +177,7 @@ export const DetailsMain = ({ movie, hall, hallId }: DetailsMainProps) => {
             totalPrice={totalPrice}
             booking={booking}
             setBooking={setBooking}
+            onResetSelection={handleReset}
             onSeatsTaken={(seatIds) => {
               setAvailability((current) => ({
                 key: slotKey,

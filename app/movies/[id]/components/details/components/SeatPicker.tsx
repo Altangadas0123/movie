@@ -25,12 +25,12 @@ export const SeatPicker = ({
   toggleSeat,
 }: SeatPickerProps) => {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 w-full">
       <StepHeader step="02" title="Find your favorite seat" rightText={`Hall ${hallId}`} />
 
-      <div className="flex flex-col items-center">
+      <div className="flex w-full flex-col items-center">
         {isTimeSelected ? (
-          <div className="w-full h-[507.5px] flex items-center justify-center">
+          <div className="w-full flex items-center justify-center">
             <Hall
               hall={hall}
               toggleSeat={toggleSeat}
