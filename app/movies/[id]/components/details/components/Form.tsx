@@ -261,7 +261,8 @@ export const Form = ({
         </div>
 
         <Button
-          onClick={() => setBooking(false)}
+          // onClick={() => setBooking(false)}
+          onClick={() => handleSubmit}
           type="submit"
           disabled={seats.length === 0 || submitting}
           className="w-full h-12 flex justify-center items-center rounded-[10px] border dark:border-[#000000] dark:bg-[#E5E5E5] dark:text-[#171717] dark:hover:bg-[#a5a4a4]"
