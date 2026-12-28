@@ -32,9 +32,9 @@ export const SelectionSummary = ({
        lg:h-fit lg:rounded-[18px] lg:border lg:border-[#E5E5E5] lg:flex lg:static lg:pt-6.25 lg:pr-6.25 lg:pl-5.75 lg:pb-5.75 dark:bg-[#171717] dark:border-[#525252]`}
     >
       <div className="w-full h-14 flex justify-between items-center p-4 mb-4 lg:hidden">
-        <div className="font-medium text-[#FAFAFA]">Your movie night</div>
+        <div className="font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">Your movie night</div>
         <Button onClick={onClose} className="w-7 h-7 bg-transparent">
-          <X size={16} className="text-[#FAFAFA]" />
+          <X size={16} className="text-[#0A0A0A] dark:text-[#FAFAFA]" />
         </Button>
       </div>
 
