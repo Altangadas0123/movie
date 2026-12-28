@@ -91,7 +91,7 @@ export const DateSelector = ({
         onClick={onTimeSelect}
         className={`w-fit h-12 radius-[10px] ${
           isPast
-            ? "border border-[#4a48487c] bg-[#928f8f22] text-[#d1d0d04b]"
+            ? "border border-[#4a48487c] bg-[#928f8f22] text-[#313131]"
             : "border border-[#171717] bg-[#1717171A] dark:border-[#E5E5E5] dark:bg-[#E5E5E51A] text-[#171717] dark:text-[#E7E5E4] dark:hover:bg-[#8382829d]"
         }`}
       >
